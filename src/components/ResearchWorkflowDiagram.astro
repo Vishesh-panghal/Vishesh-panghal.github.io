@@ -1,0 +1,320 @@
+---
+import { WORKFLOW_STAGES } from '../data/profile';
+---
+
+<figure class="workflow-figure" aria-labelledby="workflow-caption">
+  <div class="workflow-svg-wrap">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 880 310"
+      role="img"
+      aria-labelledby="workflow-svg-title workflow-svg-desc"
+      class="workflow-svg"
+    >
+      <title id="workflow-svg-title">Non-linear public research workflow schematic</title>
+      <desc id="workflow-svg-desc">
+        Conceptual diagram showing eight non-linear stages: Curiosity leads to Discovery,
+        Hypothesis, and Experimentation. Unexpected results loop back from Experimentation to
+        Discovery. Experimentation also flows to Validation, Documentation, Open Science, and
+        Publication.
+      </desc>
+      <defs>
+        <marker
+          id="wf-arrow-accent"
+          viewBox="0 0 10 10"
+          refX="8.5"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
+        >
+          <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--accent)" />
+        </marker>
+        <marker
+          id="wf-arrow-warm"
+          viewBox="0 0 10 10"
+          refX="8.5"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
+        >
+          <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--accent-warm)" />
+        </marker>
+      </defs>
+
+      <!-- Row 1 Connectors -->
+      <line x1="196" y1="62" x2="232" y2="62" class="wf-edge" marker-end="url(#wf-arrow-accent)" />
+      <line x1="412" y1="62" x2="448" y2="62" class="wf-edge" marker-end="url(#wf-arrow-accent)" />
+      <line x1="628" y1="62" x2="664" y2="62" class="wf-edge" marker-end="url(#wf-arrow-accent)" />
+
+      <!-- Unexpected results feedback loop: Experimentation (756, 94) -> down -> left -> up to Discovery (324, 94) -->
+      <path
+        d="M 728 94 L 728 148 L 324 148 L 324 98"
+        fill="none"
+        class="wf-edge-warm"
+        marker-end="url(#wf-arrow-warm)"
+      />
+      <rect x="444" y="134" width="164" height="26" rx="4" class="wf-label-bg" />
+      <text x="526" y="151" text-anchor="middle" class="wf-edge-label">unexpected results</text>
+
+      <!-- Transition from Experimentation (792, 94) down to Validation row (leftmost stage in Row 2: 108, 212) -->
+      <path
+        d="M 788 94 L 788 182 L 108 182 L 108 208"
+        fill="none"
+        class="wf-edge"
+        marker-end="url(#wf-arrow-accent)"
+      />
+
+      <!-- Row 2 Connectors -->
+      <line x1="196" y1="244" x2="232" y2="244" class="wf-edge" marker-end="url(#wf-arrow-accent)" />
+      <line x1="412" y1="244" x2="448" y2="244" class="wf-edge" marker-end="url(#wf-arrow-accent)" />
+      <line x1="628" y1="244" x2="664" y2="244" class="wf-edge" marker-end="url(#wf-arrow-accent)" />
+
+      <!-- Row 1 Nodes -->
+      <g transform="translate(20, 30)" data-wf-node="curiosity">
+        <rect width="176" height="64" rx="6" class="wf-node" />
+        <text x="88" y="28" text-anchor="middle" class="wf-node-kicker">01</text>
+        <text x="88" y="48" text-anchor="middle" class="wf-node-title">Curiosity</text>
+      </g>
+      <g transform="translate(236, 30)" data-wf-node="discovery">
+        <rect width="176" height="64" rx="6" class="wf-node" />
+        <text x="88" y="28" text-anchor="middle" class="wf-node-kicker">02</text>
+        <text x="88" y="48" text-anchor="middle" class="wf-node-title">Discovery</text>
+      </g>
+      <g transform="translate(452, 30)" data-wf-node="hypothesis">
+        <rect width="176" height="64" rx="6" class="wf-node" />
+        <text x="88" y="28" text-anchor="middle" class="wf-node-kicker">03</text>
+        <text x="88" y="48" text-anchor="middle" class="wf-node-title">Hypothesis</text>
+      </g>
+      <g transform="translate(668, 30)" data-wf-node="experimentation">
+        <rect width="176" height="64" rx="6" class="wf-node wf-node--accent" />
+        <text x="88" y="28" text-anchor="middle" class="wf-node-kicker">04</text>
+        <text x="88" y="48" text-anchor="middle" class="wf-node-title">Experimentation</text>
+      </g>
+
+      <!-- Row 2 Nodes -->
+      <g transform="translate(20, 212)" data-wf-node="validation">
+        <rect width="176" height="64" rx="6" class="wf-node" />
+        <text x="88" y="28" text-anchor="middle" class="wf-node-kicker">05</text>
+        <text x="88" y="48" text-anchor="middle" class="wf-node-title">Validation</text>
+      </g>
+      <g transform="translate(236, 212)" data-wf-node="documentation">
+        <rect width="176" height="64" rx="6" class="wf-node" />
+        <text x="88" y="28" text-anchor="middle" class="wf-node-kicker">06</text>
+        <text x="88" y="48" text-anchor="middle" class="wf-node-title">Documentation</text>
+      </g>
+      <g transform="translate(452, 212)" data-wf-node="open-science">
+        <rect width="176" height="64" rx="6" class="wf-node wf-node--accent" />
+        <text x="88" y="28" text-anchor="middle" class="wf-node-kicker">07</text>
+        <text x="88" y="48" text-anchor="middle" class="wf-node-title">Open Science</text>
+      </g>
+      <g transform="translate(668, 212)" data-wf-node="publication">
+        <rect width="176" height="64" rx="6" class="wf-node" />
+        <text x="88" y="28" text-anchor="middle" class="wf-node-kicker">08</text>
+        <text x="88" y="48" text-anchor="middle" class="wf-node-title">Publication</text>
+      </g>
+    </svg>
+  </div>
+
+  <figcaption id="workflow-caption" class="workflow-caption">
+    <strong>Illustrative conceptual schematic:</strong> Non-linear research workflow. Stages describe
+    intellectual progression and reproducibility practices rather than completion percentages or rankings.
+  </figcaption>
+
+  <ol class="workflow-stages-grid">
+    {
+      WORKFLOW_STAGES.map((stage, idx) => (
+        <li class="workflow-stage-item" data-wf-card={stage.id}>
+          <button type="button" class="stage-trigger" data-wf-select={stage.id} aria-pressed="false">
+            <span class="meta-text">{String(idx + 1).padStart(2, '0')}</span>
+            <strong class="stage-name">{stage.label}</strong>
+            <span class="stage-desc">{stage.description}</span>
+          </button>
+        </li>
+      ))
+    }
+  </ol>
+</figure>
+
+<script>
+  const wfCards = Array.from(document.querySelectorAll<HTMLElement>('[data-wf-card]'));
+  const wfNodes = Array.from(document.querySelectorAll<SVGGElement>('[data-wf-node]'));
+  const wfButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-wf-select]'));
+
+  function selectStage(id: string) {
+    const currentlyActive = document
+      .querySelector<HTMLButtonElement>(`[data-wf-select="${id}"]`)
+      ?.getAttribute('aria-pressed') === 'true';
+    const nextId = currentlyActive ? '' : id;
+
+    wfButtons.forEach((btn) => {
+      const active = btn.getAttribute('data-wf-select') === nextId;
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    wfCards.forEach((card) => {
+      card.classList.toggle('is-highlighted', card.getAttribute('data-wf-card') === nextId);
+    });
+    wfNodes.forEach((node) => {
+      node.classList.toggle('is-highlighted', node.getAttribute('data-wf-node') === nextId);
+    });
+  }
+
+  wfButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-wf-select');
+      if (id) selectStage(id);
+    });
+  });
+
+  wfNodes.forEach((node) => {
+    node.style.cursor = 'pointer';
+    node.addEventListener('click', () => {
+      const id = node.getAttribute('data-wf-node');
+      if (id) selectStage(id);
+    });
+  });
+</script>
+
+<style>
+  .workflow-figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .workflow-svg-wrap {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    overflow-x: auto;
+  }
+
+  .workflow-svg {
+    display: block;
+    width: 100%;
+    min-width: 620px;
+    height: auto;
+  }
+
+  .wf-node {
+    fill: var(--surface-muted);
+    stroke: var(--border-control);
+    stroke-width: 1.25;
+  }
+
+  .wf-node--accent {
+    fill: var(--surface);
+    stroke: var(--accent);
+    stroke-width: 1.5;
+  }
+
+  .wf-node-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--text-secondary);
+    letter-spacing: 0.08em;
+  }
+
+  .wf-node-title {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    fill: var(--text-primary);
+  }
+
+  .wf-edge {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+  }
+
+  .wf-edge-warm {
+    stroke: var(--accent-warm);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 4;
+  }
+
+  .wf-label-bg {
+    fill: var(--surface);
+    stroke: var(--border);
+    stroke-width: 1;
+  }
+
+  .wf-edge-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--accent-warm);
+  }
+
+  .workflow-caption {
+    font-size: var(--text-nav);
+    color: var(--text-secondary);
+  }
+
+  .workflow-stages-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  @media (max-width: 960px) {
+    .workflow-stages-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 540px) {
+    .workflow-stages-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .workflow-stage-item {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--transition), background-color var(--transition);
+  }
+
+  .workflow-stage-item.is-highlighted {
+    border-color: var(--accent);
+    background-color: var(--surface-muted);
+  }
+
+  .stage-trigger {
+    width: 100%;
+    height: 100%;
+    padding: var(--space-3);
+    border: none;
+    background: transparent;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+  }
+
+  :global([data-wf-node].is-highlighted) .wf-node {
+    stroke: var(--accent-warm);
+    stroke-width: 2.25;
+  }
+
+  .stage-name {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--text-primary);
+  }
+
+  .stage-desc {
+    font-size: var(--text-nav);
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+</style>

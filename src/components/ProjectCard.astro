@@ -1,0 +1,180 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import fig1Hierarchy from '../assets/figures/multimodal-interaction-learning/figure_1_three_level_hierarchy.png';
+import { withBase } from '../utils/url';
+import DoiLink from './DoiLink.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  project: CollectionEntry<'research'>;
+  showTypographicPlate?: boolean;
+}
+
+const { project, showTypographicPlate = true } = Astro.props;
+const { data } = project;
+const displayTitle = data.shortTitle ?? data.title;
+const projectUrl = withBase(`/research/${project.id}/`);
+const hasRealFigure = project.id === 'multimodal-interaction-learning';
+---
+
+<article class="project-card surface-card" data-area={data.area} data-kind={data.kind}>
+  <div class="card-meta-row">
+    <span class="status-badge status-badge--software">
+      <Icon name="code" size={14} />
+      <span>{data.statusLabel}</span>
+    </span>
+    <span class="meta-text">{data.area} · {data.released}</span>
+  </div>
+
+  {showTypographicPlate && hasRealFigure && (
+    <figure class="card-figure">
+      <div class="card-figure-frame">
+        <Image
+          src={fig1Hierarchy}
+          alt="Three-level interaction energy hierarchy diagram for Multimodal Interaction Learning (CC BY 4.0)."
+          widths={[560, 960]}
+          sizes="(max-width: 768px) 100vw, 520px"
+          loading="lazy"
+          decoding="async"
+          class="card-figure-img"
+        />
+      </div>
+      <figcaption class="card-figure-caption">
+        Reproducible Figure 1 · CC BY 4.0 · Zenodo v1.0.0
+      </figcaption>
+    </figure>
+  )}
+
+  {showTypographicPlate && !hasRealFigure && (
+    <div class="typographic-plate" aria-hidden="true">
+      <div class="plate-top">
+        <span class="meta-text">{data.version ? `v${data.version.replace(/^v/, '')}` : 'Release'}</span>
+        <span class="meta-text">{data.languages.join(' · ')}</span>
+      </div>
+      <p class="plate-title">{displayTitle}</p>
+      <p class="plate-doi">{data.links.doi.replace('https://doi.org/', 'doi:')}</p>
+    </div>
+  )}
+
+  <h3 class="card-title">
+    <a href={projectUrl} class="card-title-link">{data.title}</a>
+  </h3>
+
+  <p class="card-summary">{data.summary}</p>
+
+  <div class="card-actions">
+    <a href={projectUrl} class="text-link">
+      <span>Project overview</span>
+      <Icon name="arrow-right" size={16} />
+    </a>
+    <DoiLink href={data.links.doi} />
+  </div>
+</article>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    height: 100%;
+  }
+
+  .card-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .card-figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .card-figure-frame {
+    background-color: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-2);
+  }
+
+  .card-figure-img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .card-figure-caption {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-secondary);
+  }
+
+  .typographic-plate {
+    background-color: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .plate-top {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .plate-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  .plate-doi {
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    color: var(--accent-warm);
+    margin: 0;
+  }
+
+  .card-title {
+    font-size: var(--text-research);
+    line-height: 1.25;
+    margin: 0;
+  }
+
+  .card-title-link {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .card-title-link:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .card-summary {
+    color: var(--text-secondary);
+    margin: 0;
+    flex-grow: 1;
+  }
+
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-3);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--border);
+  }
+</style>

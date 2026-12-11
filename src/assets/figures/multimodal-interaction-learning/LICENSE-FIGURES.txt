@@ -1,0 +1,37 @@
+SPDX-License-Identifier: CC-BY-4.0
+
+Creative Commons Attribution 4.0 International (CC BY 4.0) — Figure License
+===========================================================================
+
+Copyright (c) 2026 Vishesh Panghal
+
+Scope
+-----
+This license applies to the original scientific figure assets in this repository:
+  - assets/figures/figure_1_three_level_hierarchy.png
+  - assets/figures/figure_2_anova_convergence.png
+  - assets/figures/figure_3_equal_energy_insufficiency.png
+  - assets/figures/figure_4_failure_mechanisms.png
+  - assets/figures/figure_5_confirmatory_benchmark.png
+  - assets/figures/figure_6_uncertainty_margins.png
+  - assets/figures/figure_7_operational_frontier.png
+  - Generated PDF, SVG, and 600-DPI PNG outputs produced in outputs/figures/
+
+The Python visualization source scripts that generate these figures
+(Research/visualization/*.py) are separately licensed under the MIT License
+(see LICENSE and LICENSING.md).
+
+License Terms
+-------------
+These figure assets are licensed under the Creative Commons Attribution 4.0
+International Public License (CC BY 4.0). The full authoritative legal code
+is available at:
+
+  https://creativecommons.org/licenses/by/4.0/legalcode
+
+Summary of Terms: https://creativecommons.org/licenses/by/4.0/
+
+Attribution Requirements
+------------------------
+When reusing or adapting these figures, you must give appropriate credit,
+provide a link to the CC BY 4.0 license, and indicate if changes were made.

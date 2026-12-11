@@ -1,0 +1,138 @@
+---
+import Icon from './Icon.astro';
+---
+
+<button
+  type="button"
+  class="theme-toggle"
+  data-theme-toggle
+  aria-label="Switch color theme"
+  title="Switch color theme"
+>
+  <span class="theme-icon theme-icon--sun" aria-hidden="true">
+    <Icon name="sun" size={16} />
+  </span>
+  <span class="theme-icon theme-icon--moon" aria-hidden="true">
+    <Icon name="moon" size={16} />
+  </span>
+  <span class="theme-label" data-theme-label>Theme</span>
+</button>
+
+<style>
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-height: 38px;
+    min-width: 38px;
+    padding: 0 0.6875rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background-color: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+  }
+
+  .theme-toggle:hover {
+    background-color: var(--surface);
+    border-color: var(--border-control);
+    color: var(--text-primary);
+  }
+
+  :global(html.no-js) .theme-toggle {
+    display: none;
+  }
+
+  .theme-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Default light mode: show moon (switch to dark) */
+  .theme-icon--sun {
+    display: none;
+  }
+  .theme-icon--moon {
+    display: inline-flex;
+  }
+
+  /* Explicit dark mode */
+  :global(:root[data-theme='dark']) .theme-icon--sun {
+    display: inline-flex;
+  }
+  :global(:root[data-theme='dark']) .theme-icon--moon {
+    display: none;
+  }
+
+  /* System dark mode when no explicit preference */
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .theme-icon--sun {
+      display: inline-flex;
+    }
+    :global(:root:not([data-theme='light'])) .theme-icon--moon {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .theme-label {
+      display: none;
+    }
+    .theme-toggle {
+      padding: 0;
+    }
+  }
+</style>
+
+<script>
+  const STORAGE_KEY = 'vp-theme';
+
+  function getEffectiveTheme(): 'light' | 'dark' {
+    const explicit = document.documentElement.getAttribute('data-theme');
+    if (explicit === 'dark' || explicit === 'light') {
+      return explicit;
+    }
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function syncButtons() {
+    const current = getEffectiveTheme();
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+      btn.setAttribute('aria-label', `Switch to ${next} theme (currently ${current})`);
+      btn.setAttribute('aria-pressed', String(current === 'dark'));
+      const label = btn.querySelector<HTMLElement>('[data-theme-label]');
+      if (label) {
+        label.textContent = next === 'dark' ? 'Dark' : 'Light';
+      }
+    });
+  }
+
+  syncButtons();
+
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const current = getEffectiveTheme();
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem(STORAGE_KEY, next);
+      } catch {
+        // Ignore storage restrictions
+      }
+      syncButtons();
+    });
+  });
+
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if (!document.documentElement.getAttribute('data-theme')) {
+      syncButtons();
+    }
+  });
+</script>

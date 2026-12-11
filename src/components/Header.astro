@@ -1,0 +1,372 @@
+---
+import { PRIMARY_NAV, PROFILE } from '../data/profile';
+import { withBase } from '../utils/url';
+import Icon from './Icon.astro';
+import Monogram from './Monogram.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+const pathname = Astro.url.pathname;
+
+function isActive(href: string): boolean {
+  const target = withBase(href);
+  if (href === '/') return pathname === target;
+  return pathname === target || pathname.startsWith(target);
+}
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href={withBase('/')} class="brand" aria-label={`${PROFILE.name} — Home`}>
+      <Monogram size={30} />
+      <span class="brand-name">{PROFILE.name}</span>
+    </a>
+
+    <div class="header-controls">
+      <nav id="primary-navigation" class="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          {
+            PRIMARY_NAV.map((item) => (
+              <li>
+                <a
+                  href={withBase(item.href)}
+                  class:list={['nav-link', { 'is-active': isActive(item.href) }]}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        class="search-trigger"
+        data-search-open
+        aria-label="Quick search (shortcut: /)"
+        title="Quick search (/)"
+      >
+        <span class="search-trigger-text">Search</span>
+        <kbd class="search-kbd">/</kbd>
+      </button>
+
+      <ThemeToggle />
+
+      <button
+        type="button"
+        class="menu-toggle"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-navigation"
+        aria-label="Open navigation menu"
+      >
+        <span class="menu-icon-open" aria-hidden="true">
+          <Icon name="menu" size={20} />
+        </span>
+        <span class="menu-icon-close" aria-hidden="true">
+          <Icon name="x" size={20} />
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-navigation"
+    class="mobile-nav"
+    aria-label="Mobile navigation"
+    hidden
+  >
+    <div class="container">
+      <ul class="mobile-nav-list">
+        {
+          PRIMARY_NAV.map((item) => (
+            <li>
+              <a
+                href={withBase(item.href)}
+                class:list={['mobile-nav-link', { 'is-active': isActive(item.href) }]}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <button type="button" class="mobile-search-btn" data-search-open>
+            Search site
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--border);
+    background-color: var(--background);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-height: 68px;
+    padding-block: 0.375rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6875rem;
+    min-height: 44px;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 1.09375rem;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    flex-shrink: 0;
+  }
+
+  .brand:hover {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    list-style: none;
+    margin: 0 var(--space-2) 0 0;
+    padding: 0;
+  }
+
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: var(--text-nav);
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding-top: 1px;
+    transition: color 200ms ease;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    height: 1.5px;
+    background-color: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 200ms ease;
+  }
+
+  .nav-link:hover {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .nav-link:hover::after,
+  .nav-link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .nav-link.is-active {
+    color: var(--text-primary);
+  }
+
+  .search-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 38px;
+    padding: 0 0.6875rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background-color: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    cursor: pointer;
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+  }
+
+  .search-trigger:hover {
+    background-color: var(--surface);
+    border-color: var(--border-control);
+    color: var(--text-primary);
+  }
+
+  .search-kbd {
+    padding: 0.0625rem 0.375rem;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background-color: var(--background);
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  :global(html.no-js) .search-trigger {
+    display: none;
+  }
+
+  @media (max-width: 560px) {
+    .search-trigger {
+      display: none;
+    }
+  }
+
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+
+  .menu-icon-close {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-icon-open {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-icon-close {
+    display: inline-flex;
+  }
+
+  .mobile-nav {
+    border-top: 1px solid var(--border);
+    background-color: var(--surface);
+    padding-block: var(--space-3);
+  }
+
+  .mobile-nav[hidden] {
+    display: none;
+  }
+
+  .mobile-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .mobile-nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-ui);
+    font-weight: 500;
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .mobile-nav-link:hover,
+  .mobile-nav-link.is-active {
+    background-color: var(--surface-muted);
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .mobile-search-btn {
+    width: 100%;
+    min-height: 44px;
+    padding-inline: var(--space-2);
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-sm);
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    text-align: left;
+    cursor: pointer;
+    margin-top: var(--space-1);
+  }
+
+  @media (max-width: 768px) {
+    .primary-nav {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+    }
+
+    /* Without JS, keep nav visible and wrapping cleanly */
+    :global(html.no-js) .header-inner {
+      flex-wrap: wrap;
+    }
+    :global(html.no-js) .primary-nav {
+      display: block;
+      width: 100%;
+    }
+    :global(html.no-js) .nav-list {
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-4);
+    }
+    :global(html.no-js) .menu-toggle {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const toggleBtn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const mobileNav = document.getElementById('mobile-navigation');
+
+  if (toggleBtn && mobileNav) {
+    const closeMenu = (restoreFocus = false) => {
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      toggleBtn.setAttribute('aria-label', 'Open navigation menu');
+      mobileNav.hidden = true;
+      if (restoreFocus) {
+        toggleBtn.focus();
+      }
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      if (isExpanded) {
+        closeMenu(false);
+      } else {
+        toggleBtn.setAttribute('aria-expanded', 'true');
+        toggleBtn.setAttribute('aria-label', 'Close navigation menu');
+        mobileNav.hidden = false;
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+        closeMenu(true);
+      }
+    });
+  }
+</script>

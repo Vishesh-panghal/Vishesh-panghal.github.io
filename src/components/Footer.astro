@@ -1,0 +1,195 @@
+---
+import { FOOTER_NAV, PROFILE } from '../data/profile';
+import { withBase } from '../utils/url';
+import Icon from './Icon.astro';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-identity">
+        <p class="footer-name">{PROFILE.name}</p>
+        <p class="footer-role">
+          {PROFILE.position}, {PROFILE.department}<br />
+          {PROFILE.institution}, {PROFILE.location}
+        </p>
+        <p class="footer-signature">{PROFILE.signatureLine}</p>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Navigation</h2>
+        <ul class="footer-links">
+          {
+            FOOTER_NAV.map((item) => (
+              <li>
+                <a href={withBase(item.href)}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Verified Records</h2>
+        <ul class="footer-links">
+          <li>
+            <a
+              href={PROFILE.academicLinks.orcid}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-external"
+            >
+              <span>ORCID ({PROFILE.academicLinks.orcidId})</span>
+              <Icon name="external-link" size={14} />
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={PROFILE.academicLinks.zenodoSearch}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-external"
+            >
+              <span>Zenodo Software Records</span>
+              <Icon name="external-link" size={14} />
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
+          </li>
+          {PROFILE.academicLinks.googleScholar && (
+            <li>
+              <a
+                href={PROFILE.academicLinks.googleScholar}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-external"
+              >
+                <span>Google Scholar</span>
+                <Icon name="external-link" size={14} />
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
+          )}
+          {PROFILE.academicLinks.githubProfile && (
+            <li>
+              <a
+                href={PROFILE.academicLinks.githubProfile}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-external"
+              >
+                <span>GitHub (@Vishesh-panghal)</span>
+                <Icon name="external-link" size={14} />
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
+          )}
+          {PROFILE.academicLinks.linkedin && (
+            <li>
+              <a
+                href={PROFILE.academicLinks.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-external"
+              >
+                <span>LinkedIn</span>
+                <Icon name="external-link" size={14} />
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
+          )}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="meta-text">© 2026 {PROFILE.name}. Static public research showcase.</p>
+      <p class="meta-text">Last updated: {PROFILE.lastUpdated}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding-block: var(--space-7) var(--space-5);
+    background-color: var(--background);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.25fr;
+    gap: var(--space-5);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--border);
+  }
+
+  @media (max-width: 768px) {
+    .footer-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+  }
+
+  .footer-name {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+  }
+
+  .footer-role {
+    font-size: var(--text-nav);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-2);
+  }
+
+  .footer-signature {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--text-nav);
+    color: var(--accent-warm);
+    margin-bottom: 0;
+  }
+
+  .footer-heading {
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-2);
+  }
+
+  .footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer-links li {
+    margin-bottom: 0.125rem;
+  }
+
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 44px;
+    font-size: var(--text-nav);
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    padding-top: var(--space-4);
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+</style>

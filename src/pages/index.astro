@@ -1,0 +1,624 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import profilePortrait from '../assets/images/vishesh-panghal.jpeg';
+import DoiLink from '../components/DoiLink.astro';
+import Icon from '../components/Icon.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ResearchDirections from '../components/ResearchDirections.astro';
+import ResearchWorkflowDiagram from '../components/ResearchWorkflowDiagram.astro';
+import { PROFILE } from '../data/profile';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/url';
+
+const allResearch = (await getCollection('research')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const featuredResearch = allResearch.filter((item) => item.data.featured);
+---
+
+<BaseLayout
+  title={PROFILE.name}
+  description={`${PROFILE.name} — ${PROFILE.position}, ${PROFILE.department}, ${PROFILE.institution}. Research in healthcare AI, computer vision, multimodal learning, edge AI, and reliable machine learning.`}
+>
+  <!-- Hero -->
+  <section class="hero-section">
+    <div class="hero-ambient" aria-hidden="true"></div>
+    <div class="container">
+      <div class="hero-layout">
+        <div class="hero-inner">
+          <p class="eyebrow hero-eyebrow">Researcher · Engineer · Educator</p>
+          <p class="hero-name">{PROFILE.name}</p>
+
+          <h1 class="hero-headline">
+            <span class="headline-primary">Understanding intelligence.</span>
+            <span class="headline-accent">Building reliability.</span>
+          </h1>
+
+          <p class="hero-intro">
+            I investigate how intelligent systems learn, adapt and remain dependable in the real
+            world, with a focus on healthcare AI, computer vision and multimodal learning.
+          </p>
+
+          <p class="hero-affiliation">
+            <span class="affiliation-role">Assistant Professor</span>
+            <span class="affiliation-dept">
+              Department of Artificial Intelligence &amp; Data Science
+            </span>
+            <span class="affiliation-inst">
+              Poornima Institute of Engineering and Technology, Jaipur
+            </span>
+          </p>
+
+          <div class="hero-actions">
+            <a href={withBase('/research/')} class="btn btn-primary hero-btn-primary">
+              <span>Explore research</span>
+              <span class="btn-arrow" aria-hidden="true">
+                <Icon name="arrow-right" size={16} />
+              </span>
+            </a>
+            <a href={withBase('/open-science/')} class="btn btn-secondary hero-btn-secondary">
+              <span>Open science</span>
+            </a>
+          </div>
+
+          <ul class="hero-links" aria-label="Verified academic records">
+            <li>
+              <a
+                href={PROFILE.academicLinks.orcid}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="meta-link"
+              >
+                <Icon name="orcid" size={15} />
+                <span class="meta-link-text">ORCID · {PROFILE.academicLinks.orcidId}</span>
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
+            <li aria-hidden="true" class="link-sep">·</li>
+            <li>
+              <a
+                href={PROFILE.academicLinks.zenodoSearch}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="meta-link"
+              >
+                <Icon name="zenodo" size={15} />
+                <span class="meta-link-text">Zenodo</span>
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
+            {PROFILE.academicLinks.githubProfile && (
+              <>
+                <li aria-hidden="true" class="link-sep">·</li>
+                <li>
+                  <a
+                    href={PROFILE.academicLinks.githubProfile}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="meta-link"
+                  >
+                    <Icon name="github" size={15} />
+                    <span class="meta-link-text">GitHub</span>
+                    <span class="sr-only">(opens in a new tab)</span>
+                  </a>
+                </li>
+              </>
+            )}
+            {PROFILE.academicLinks.googleScholar && (
+              <>
+                <li aria-hidden="true" class="link-sep">·</li>
+                <li>
+                  <a
+                    href={PROFILE.academicLinks.googleScholar}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="meta-link"
+                  >
+                    <Icon name="scholar" size={15} />
+                    <span class="meta-link-text">Google Scholar</span>
+                    <span class="sr-only">(opens in a new tab)</span>
+                  </a>
+                </li>
+              </>
+            )}
+            {PROFILE.academicLinks.linkedin && (
+              <>
+                <li aria-hidden="true" class="link-sep">·</li>
+                <li>
+                  <a
+                    href={PROFILE.academicLinks.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="meta-link"
+                  >
+                    <Icon name="linkedin" size={15} />
+                    <span class="meta-link-text">LinkedIn</span>
+                    <span class="sr-only">(opens in a new tab)</span>
+                  </a>
+                </li>
+              </>
+            )}
+          </ul>
+        </div>
+
+        <figure class="hero-portrait-wrap">
+          <div class="portrait-stage">
+            <span class="corner-mark corner-mark--tl" aria-hidden="true"></span>
+            <span class="corner-mark corner-mark--br" aria-hidden="true"></span>
+            <div class="portrait-frame">
+              <Image
+                src={profilePortrait}
+                alt="Portrait of Vishesh Panghal, Assistant Professor at Poornima Institute of Engineering and Technology, Jaipur"
+                widths={[340, 680]}
+                sizes="(max-width: 900px) 168px, 336px"
+                loading="eager"
+                decoding="async"
+                class="portrait-img"
+              />
+            </div>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 / Selected Work -->
+  <section class="section" aria-labelledby="selected-work-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">01 / Selected Work</p>
+          <h2 id="selected-work-heading">Research in focus.</h2>
+        </div>
+        <a href={withBase('/research/')} class="text-link">
+          <span>View all public work</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+
+      <p class="section-note article-measure">
+        Public research software releases archived with persistent DOIs. These releases provide
+        reproducible code, synthetic benchmarks, and evaluation pipelines, and are classified
+        separately from formal peer-reviewed journal articles.
+      </p>
+
+      <div class="grid-2">
+        {featuredResearch.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / Research Directions -->
+  <section class="section" aria-labelledby="directions-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">02 / Research Directions</p>
+          <h2 id="directions-heading">Areas of inquiry.</h2>
+        </div>
+        <a href={withBase('/about/')} class="text-link">
+          <span>Biography &amp; background</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+
+      <ResearchDirections />
+    </div>
+  </section>
+
+  <!-- 03 / Research Workflow -->
+  <section class="section" aria-labelledby="workflow-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">03 / Research Process</p>
+          <h2 id="workflow-heading">{PROFILE.signatureLine}</h2>
+        </div>
+        <a href={withBase('/publications/')} class="text-link">
+          <span>Publications &amp; software</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+
+      <p class="section-note article-measure">
+        Public outputs represent a selectively curated view of a non-linear workflow—moving from
+        curiosity and hypothesis through iterative experimentation, validation, documentation, and
+        open-science archival.
+      </p>
+
+      <ResearchWorkflowDiagram />
+    </div>
+  </section>
+
+  <!-- Quick Record Verification Strip -->
+  <section class="section section-compact" aria-labelledby="records-heading">
+    <div class="container">
+      <div class="surface-muted-card records-banner">
+        <div>
+          <p class="eyebrow">Verified Public DOIs</p>
+          <h2 id="records-heading" class="records-title">Archived Software &amp; Reproducibility</h2>
+          <p class="records-copy">
+            Both initial public software releases are archived on Zenodo and linked to ORCID
+            record <span class="mono">{PROFILE.academicLinks.orcidId}</span>.
+          </p>
+        </div>
+        <div class="records-dois">
+          {
+            featuredResearch.map((item) => (
+              <div class="doi-row">
+                <span class="doi-name">{item.data.shortTitle ?? item.data.title}</span>
+                <DoiLink href={item.data.links.doi} />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-section {
+    position: relative;
+    overflow: clip;
+    padding-block: clamp(2.25rem, 3.8vw, 4rem) clamp(2rem, 3.4vw, 3.25rem);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-ambient {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        circle at 76% 42%,
+        color-mix(in srgb, var(--accent) 4%, transparent) 0%,
+        transparent 56%
+      );
+  }
+
+  .hero-ambient::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  }
+
+  .hero-layout {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 720px) auto;
+    gap: clamp(1.75rem, 3vw, 2.75rem);
+    align-items: start;
+  }
+
+  .hero-inner {
+    max-width: 720px;
+  }
+
+  .hero-eyebrow {
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-2);
+  }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.1875rem, 1.05rem + 0.4vw, 1.375rem);
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.012em;
+    line-height: 1.3;
+    margin-bottom: 0.625rem;
+  }
+
+  .hero-headline {
+    font-size: clamp(2.125rem, 1.4rem + 2.2vw, 3.5rem);
+    line-height: 1.06;
+    letter-spacing: -0.024em;
+    margin-bottom: 1.375rem;
+  }
+
+  .headline-primary {
+    display: block;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .headline-accent {
+    display: block;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--accent);
+    letter-spacing: -0.018em;
+    margin-top: 0.12em;
+  }
+
+  .hero-intro {
+    font-size: var(--text-article);
+    line-height: 1.65;
+    color: var(--text-secondary);
+    max-width: 62ch;
+    margin-bottom: 1.375rem;
+  }
+
+  .hero-affiliation {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding-left: var(--space-3);
+    border-left: 2px solid var(--accent-warm);
+    margin-bottom: 1.625rem;
+  }
+
+  .affiliation-role {
+    font-size: var(--text-nav);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .affiliation-dept,
+  .affiliation-inst {
+    font-size: var(--text-nav);
+    color: var(--text-secondary);
+  }
+
+  .hero-portrait-wrap {
+    margin: 2.1rem 0 0;
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .portrait-stage {
+    position: relative;
+  }
+
+  .corner-mark {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+    border-color: var(--border-control);
+    border-style: solid;
+    opacity: 0.65;
+  }
+
+  .corner-mark--tl {
+    top: -6px;
+    left: -6px;
+    border-width: 1px 0 0 1px;
+  }
+
+  .corner-mark--br {
+    bottom: -14px;
+    right: -14px;
+    border-width: 0 1px 1px 0;
+  }
+
+  .portrait-frame {
+    width: clamp(280px, 24vw, 336px);
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border-control);
+    background-color: var(--surface);
+    box-shadow:
+      8px 8px 0 0 var(--surface-muted),
+      8px 8px 0 1px var(--border);
+  }
+
+  .portrait-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 24%;
+    transform: scale(1.22);
+    transform-origin: center 42%;
+    display: block;
+  }
+
+  @media (min-width: 1280px) {
+    .portrait-frame {
+      width: 336px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .hero-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+
+    .hero-portrait-wrap {
+      order: -1;
+      margin: 0;
+      justify-content: flex-start;
+    }
+
+    .portrait-frame {
+      width: 168px;
+      aspect-ratio: 1 / 1;
+      box-shadow:
+        6px 6px 0 0 var(--surface-muted),
+        6px 6px 0 1px var(--border);
+    }
+
+    .corner-mark--br {
+      bottom: -12px;
+      right: -12px;
+    }
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  .hero-btn-primary,
+  .hero-btn-secondary {
+    min-height: 44px;
+    padding: 0.6875rem 1.375rem;
+    transition:
+      background-color 200ms ease,
+      border-color 200ms ease,
+      color 200ms ease;
+  }
+
+  .hero-btn-secondary {
+    background-color: var(--surface);
+    border-color: var(--border-control);
+  }
+
+  .hero-btn-secondary:hover {
+    background-color: var(--surface-muted);
+    border-color: var(--text-secondary);
+  }
+
+  .btn-arrow {
+    display: inline-flex;
+    align-items: center;
+    transition: transform 200ms ease;
+  }
+
+  .hero-btn-primary:hover .btn-arrow,
+  .hero-btn-primary:focus-visible .btn-arrow {
+    transform: translateX(3.5px);
+  }
+
+  .hero-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .meta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 44px;
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    color: var(--text-secondary);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 200ms ease;
+  }
+
+  .meta-link-text {
+    position: relative;
+    padding-bottom: 2px;
+  }
+
+  .meta-link-text::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background-color: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 200ms ease;
+  }
+
+  .meta-link:hover,
+  .meta-link:focus-visible {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .meta-link:hover .meta-link-text::after,
+  .meta-link:focus-visible .meta-link-text::after {
+    transform: scaleX(1);
+  }
+
+  .link-sep {
+    color: var(--text-secondary);
+    opacity: 0.5;
+  }
+
+  @media (max-width: 520px) {
+    .link-sep {
+      display: none;
+    }
+  }
+
+  .section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+
+  .section-header h2 {
+    margin-bottom: 0;
+  }
+
+  .section-note {
+    color: var(--text-secondary);
+    margin-bottom: var(--space-5);
+  }
+
+  .section-compact {
+    padding-block: var(--space-6);
+  }
+
+  .records-banner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5);
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    .records-banner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+  }
+
+  .records-title {
+    font-size: var(--text-research);
+    margin-bottom: var(--space-2);
+  }
+
+  .records-copy {
+    font-size: var(--text-nav);
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .records-dois {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .doi-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+
+  .doi-name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-ui);
+  }
+</style>

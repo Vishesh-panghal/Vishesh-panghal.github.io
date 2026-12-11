@@ -1,0 +1,144 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  citation: string;
+  bibtex?: string;
+  heading?: string;
+}
+
+const { citation, bibtex, heading = 'Citation' } = Astro.props;
+---
+
+<div class="citation-wrapper" data-citation-root>
+  <div class="citation-block">
+    <div class="citation-header">
+      <span class="meta-text citation-label">{heading}</span>
+      <button
+        type="button"
+        class="copy-btn"
+        data-copy-text={citation}
+        aria-label="Copy formatted citation"
+      >
+        <Icon name="file-text" size={14} />
+        <span>Copy text</span>
+      </button>
+    </div>
+    <p class="citation-text">{citation}</p>
+  </div>
+
+  {bibtex && (
+    <div class="citation-block">
+      <div class="citation-header">
+        <span class="meta-text citation-label">BibTeX</span>
+        <button
+          type="button"
+          class="copy-btn"
+          data-copy-text={bibtex}
+          aria-label="Copy BibTeX entry"
+        >
+          <Icon name="code" size={14} />
+          <span>Copy BibTeX</span>
+        </button>
+      </div>
+      <pre class="bibtex-pre"><code>{bibtex}</code></pre>
+    </div>
+  )}
+
+  <p class="sr-only" aria-live="polite" data-copy-status></p>
+</div>
+
+<style>
+  .citation-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .citation-block {
+    background-color: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-3);
+  }
+
+  .citation-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: 0.375rem;
+  }
+
+  .citation-label {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 36px;
+    padding: 0.25rem 0.625rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-control);
+    background-color: var(--surface);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    cursor: pointer;
+    transition: background-color var(--transition), border-color var(--transition);
+  }
+
+  .copy-btn:hover {
+    background-color: var(--background);
+  }
+
+  :global(html.no-js) .copy-btn {
+    display: none;
+  }
+
+  .citation-text {
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    line-height: 1.6;
+    margin: 0;
+    color: var(--text-primary);
+    word-break: break-word;
+  }
+
+  .bibtex-pre {
+    margin: 0;
+    padding: var(--space-2) 0 0;
+    border: none;
+    background-color: transparent;
+    font-size: var(--text-meta);
+    line-height: 1.55;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-text]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.getAttribute('data-copy-text') ?? '';
+      const labelEl = btn.querySelector('span');
+      const root = btn.closest('[data-citation-root]');
+      const statusEl = root?.querySelector<HTMLElement>('[data-copy-status]');
+      const original = labelEl?.textContent ?? 'Copy';
+
+      try {
+        await navigator.clipboard.writeText(text);
+        if (labelEl) labelEl.textContent = 'Copied';
+        if (statusEl) statusEl.textContent = 'Copied citation to clipboard.';
+      } catch {
+        if (labelEl) labelEl.textContent = 'Select manually';
+        if (statusEl) statusEl.textContent = 'Clipboard unavailable; please select citation manually.';
+      }
+
+      window.setTimeout(() => {
+        if (labelEl) labelEl.textContent = original;
+      }, 1800);
+    });
+  });
+</script>

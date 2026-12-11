@@ -1,0 +1,234 @@
+---
+import { getCollection } from 'astro:content';
+import CitationBox from '../../components/CitationBox.astro';
+import DoiLink from '../../components/DoiLink.astro';
+import Icon from '../../components/Icon.astro';
+import { PROFILE } from '../../data/profile';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../utils/url';
+
+const allItems = (await getCollection('publications')).sort((a, b) =>
+  b.data.released.localeCompare(a.data.released)
+);
+
+const formalPapers = allItems.filter(
+  (i) =>
+    i.data.type === 'journal-article' ||
+    i.data.type === 'conference-paper' ||
+    i.data.type === 'book-chapter'
+);
+const preprints = allItems.filter((i) => i.data.type === 'preprint');
+const softwareReleases = allItems.filter((i) => i.data.type === 'research-software');
+---
+
+<BaseLayout
+  title="Publications"
+  description="Publications, preprints, and archived research software releases by Vishesh Panghal, classified distinctly by scholarly output type."
+>
+  <section class="section">
+    <div class="container">
+      <header class="page-header article-measure">
+        <p class="eyebrow">Scholarly Output</p>
+        <h1>Publications &amp; Software</h1>
+        <p class="lead">
+          Peer-reviewed publications, preprints, and versioned research software releases are
+          listed in separate sections to avoid conflating software DOIs with peer-reviewed articles.
+        </p>
+        <p class="meta-text">
+          Public authority records:{' '}
+          <a href={PROFILE.academicLinks.orcid} target="_blank" rel="noopener noreferrer">
+            ORCID {PROFILE.academicLinks.orcidId}
+          </a>
+          {PROFILE.academicLinks.googleScholar && (
+            <>
+              {' · '}
+              <a href={PROFILE.academicLinks.googleScholar} target="_blank" rel="noopener noreferrer">
+                Google Scholar
+              </a>
+            </>
+          )}
+        </p>
+      </header>
+
+      <!-- Formal Peer-Reviewed Articles / Chapters -->
+      <section class="pub-group" aria-labelledby="formal-papers-heading">
+        <div class="group-header">
+          <h2 id="formal-papers-heading">Journal Articles, Conference Papers &amp; Chapters</h2>
+          <span class="meta-text">{formalPapers.length} listed</span>
+        </div>
+
+        {
+          formalPapers.length === 0 ? (
+            <div class="surface-muted-card empty-state article-measure">
+              <span class="status-badge status-badge--pending">Awaiting verified entries</span>
+              <p>
+                No formally published peer-reviewed articles are listed in this initial public
+                baseline. Accepted or under-review manuscripts are intentionally omitted until
+                formal publication details and public DOIs are verified by the owner.
+              </p>
+            </div>
+          ) : (
+            <ol class="pub-list">
+              {formalPapers.map((entry) => (
+                <li class="surface-card pub-item">
+                  <h3>{entry.data.title}</h3>
+                  <p class="meta-text">
+                    {entry.data.authors.join(', ')} · {entry.data.venue} ({entry.data.year})
+                  </p>
+                  {entry.data.doi && <DoiLink href={entry.data.doi} />}
+                </li>
+              ))}
+            </ol>
+          )
+        }
+      </section>
+
+      <!-- Preprints -->
+      <section class="pub-group" aria-labelledby="preprints-heading">
+        <div class="group-header">
+          <h2 id="preprints-heading">Preprints</h2>
+          <span class="meta-text">{preprints.length} listed</span>
+        </div>
+
+        {
+          preprints.length === 0 && (
+            <div class="surface-muted-card empty-state article-measure">
+              <p>
+                No public preprints are linked in this baseline. Verified preprints will appear
+                here with explicit <code>Preprint</code> classification when posted.
+              </p>
+            </div>
+          )
+        }
+      </section>
+
+      <!-- Public Research Software Releases -->
+      <section class="pub-group" aria-labelledby="software-heading">
+        <div class="group-header">
+          <h2 id="software-heading">Public Research Software Releases</h2>
+          <span class="meta-text">{softwareReleases.length} verified Zenodo archives</span>
+        </div>
+
+        <ol class="pub-list">
+          {
+            softwareReleases.map((item) => (
+              <li class="surface-card pub-item">
+                <div class="pub-top">
+                  <span class="status-badge status-badge--software">
+                    <Icon name="code" size={14} />
+                    <span>{item.data.statusLabel}</span>
+                  </span>
+                  <span class="meta-text">
+                    Released {item.data.released}
+                    {item.data.version ? ` · ${item.data.version}` : ''}
+                    {item.data.license ? ` · ${item.data.license}` : ''}
+                  </span>
+                </div>
+
+                <h3 class="pub-title">{item.data.title}</h3>
+                <p class="pub-meta">
+                  {item.data.authors.join(', ')} — <em>{item.data.venue}</em>
+                </p>
+
+                <CitationBox
+                  citation={item.data.citation}
+                  bibtex={item.data.bibtex}
+                  heading="Suggested citation"
+                />
+
+                <div class="pub-actions">
+                  {item.data.doi && <DoiLink href={item.data.doi} />}
+                  {item.data.relatedProject && (
+                    <a href={withBase(`/research/${item.data.relatedProject}/`)} class="text-link">
+                      <span>Read project overview</span>
+                      <Icon name="arrow-right" size={16} />
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-header {
+    margin-bottom: var(--space-6);
+  }
+
+  .pub-group {
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border);
+    margin-bottom: var(--space-6);
+  }
+
+  .group-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .group-header h2 {
+    margin-bottom: 0;
+  }
+
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .empty-state p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--text-nav);
+  }
+
+  .pub-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .pub-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .pub-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .pub-title {
+    font-size: var(--text-research);
+    margin: 0;
+  }
+
+  .pub-meta {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  .pub-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+  }
+</style>

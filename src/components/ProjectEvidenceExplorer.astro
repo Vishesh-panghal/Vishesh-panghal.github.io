@@ -1,0 +1,512 @@
+---
+interface Props {
+  projectSlug: string;
+}
+
+const { projectSlug } = Astro.props;
+---
+
+{projectSlug === 'brax-calibration-qa' && (
+  <section class="evidence-explorer surface-card" aria-labelledby="brax-explorer-heading" data-evidence-root>
+    <div class="explorer-head">
+      <div>
+        <p class="eyebrow">Interactive Evidence Summary · Zenodo v1.0.0</p>
+        <h2 id="brax-explorer-heading" class="explorer-title">
+          Calibration &amp; Temporal Drift (Permitted Aggregates)
+        </h2>
+      </div>
+      <div class="explorer-tabs" role="tablist" aria-label="BRAX aggregate views">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          class="tab-btn is-active"
+          data-brax-tab="brier"
+        >
+          Stratum T3 Brier
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="tab-btn"
+          data-brax-tab="bss"
+        >
+          Skill Decay (T1 → T3)
+        </button>
+      </div>
+    </div>
+
+    <!-- View 1: Stratum T3 Brier Comparison -->
+    <div class="explorer-panel" data-brax-panel="brier">
+      <p class="explorer-desc">
+        Held-out BRAX Stratum <code>T3</code> (Pleural Effusion, 3-seed ensemble). Analytic logit
+        offset (<code>z − ln w</code>) removes weighting-induced Brier inflation without retraining.
+      </p>
+
+      <div class="chart-frame">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 720 270"
+          role="img"
+          aria-labelledby="brax-brier-title brax-brier-desc"
+          class="evidence-svg"
+        >
+          <title id="brax-brier-title">BRAX Stratum T3 Brier Score comparison</title>
+          <desc id="brax-brier-desc">
+            Bar chart showing Brier Score (lower is better) on Stratum T3 Pleural Effusion:
+            DenseNet-121 Raw Weighted BCE is 0.1079, Temperature Scaling is 0.1067, and Analytic
+            Offset is 0.0284 (73.7% reduction). ResNet-50 Raw Weighted BCE is 0.1227, and Analytic
+            Offset is 0.0291 (76.3% reduction).
+          </desc>
+          <defs>
+            <pattern id="pat-hatch-a" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="6" stroke="var(--background)" stroke-width="1.5" stroke-opacity="0.45" />
+            </pattern>
+            <pattern id="pat-dots-b" width="6" height="6" patternUnits="userSpaceOnUse">
+              <circle cx="3" cy="3" r="1.1" fill="var(--background)" fill-opacity="0.5" />
+            </pattern>
+          </defs>
+
+          <!-- Y-axis gridlines: max 0.14 => height 160 (y=40 to y=200) -->
+          <line x1="76" y1="200" x2="690" y2="200" class="axis-line" />
+          <line x1="76" y1="143" x2="690" y2="143" class="grid-line" />
+          <line x1="76" y1="86" x2="690" y2="86" class="grid-line" />
+          <line x1="76" y1="40" x2="690" y2="40" class="grid-line" />
+
+          <text x="68" y="204" text-anchor="end" class="axis-tick">0.00</text>
+          <text x="68" y="147" text-anchor="end" class="axis-tick">0.05</text>
+          <text x="68" y="90" text-anchor="end" class="axis-tick">0.10</text>
+          <text x="68" y="44" text-anchor="end" class="axis-tick">0.14</text>
+          <text x="20" y="124" text-anchor="middle" transform="rotate(-90 20 124)" class="axis-label">
+            Brier Score (lower is better)
+          </text>
+
+          <!-- DenseNet-121 group -->
+          <!-- 0.1079 -> h = 123.3 -> y = 76.7 -->
+          <rect x="120" y="77" width="64" height="123" rx="3" fill="var(--chart-baseline-a)" />
+          <rect x="120" y="77" width="64" height="123" rx="3" fill="url(#pat-hatch-a)" />
+          <text x="152" y="69" text-anchor="middle" class="bar-val">0.1079</text>
+
+          <!-- 0.1067 -> h = 121.9 -> y = 78.1 -->
+          <rect x="196" y="78" width="64" height="122" rx="3" fill="var(--chart-baseline-b)" />
+          <rect x="196" y="78" width="64" height="122" rx="3" fill="url(#pat-dots-b)" />
+          <text x="228" y="70" text-anchor="middle" class="bar-val">0.1067</text>
+
+          <!-- 0.0284 -> h = 32.5 -> y = 167.5 -->
+          <rect x="272" y="167" width="64" height="33" rx="3" fill="var(--chart-primary)" />
+          <text x="304" y="159" text-anchor="middle" class="bar-val bar-val--accent">0.0284</text>
+
+          <text x="228" y="224" text-anchor="middle" class="group-label">DenseNet-121 (−73.7%)</text>
+
+          <!-- ResNet-50 group -->
+          <!-- 0.1227 -> h = 140.2 -> y = 59.8 -->
+          <rect x="444" y="60" width="64" height="140" rx="3" fill="var(--chart-baseline-a)" />
+          <rect x="444" y="60" width="64" height="140" rx="3" fill="url(#pat-hatch-a)" />
+          <text x="476" y="52" text-anchor="middle" class="bar-val">0.1227</text>
+
+          <!-- 0.0291 -> h = 33.3 -> y = 166.7 -->
+          <rect x="524" y="167" width="64" height="33" rx="3" fill="var(--chart-primary)" />
+          <text x="556" y="159" text-anchor="middle" class="bar-val bar-val--accent">0.0291</text>
+
+          <text x="516" y="224" text-anchor="middle" class="group-label">ResNet-50 (−76.3%)</text>
+
+          <!-- Legend -->
+          <g transform="translate(120, 244)">
+            <rect x="0" y="0" width="12" height="12" rx="2" fill="var(--chart-baseline-a)" />
+            <rect x="0" y="0" width="12" height="12" rx="2" fill="url(#pat-hatch-a)" />
+            <text x="18" y="10" class="legend-text">Raw Weighted BCE</text>
+
+            <rect x="168" y="0" width="12" height="12" rx="2" fill="var(--chart-baseline-b)" />
+            <rect x="168" y="0" width="12" height="12" rx="2" fill="url(#pat-dots-b)" />
+            <text x="186" y="10" class="legend-text">Temperature Scaling</text>
+
+            <rect x="356" y="0" width="12" height="12" rx="2" fill="var(--chart-primary)" />
+            <text x="374" y="10" class="legend-text">Analytic Offset (z − ln w)</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- View 2: Skill Decay (T1 -> T3) & External Limit -->
+    <div class="explorer-panel" data-brax-panel="bss" hidden>
+      <p class="explorer-desc">
+        Prevalence-normalized Brier Skill Score (BSS, higher is better) shows residual drift
+        across BRAX strata (<code>T1 → T3</code>) and negative skill (<code>BSS &lt; 0</code>)
+        under external domain shift on MIMIC-CXR-JPG.
+      </p>
+
+      <div class="bss-summary-grid">
+        <div class="bss-card">
+          <span class="meta-text">BRAX Stratum T1 (DenseNet Corrected)</span>
+          <strong class="bss-value">BSS = 0.280</strong>
+          <span class="bss-note">Joint intercept drift: +0.448</span>
+        </div>
+        <div class="bss-card">
+          <span class="meta-text">BRAX Stratum T3 (DenseNet Corrected)</span>
+          <strong class="bss-value">BSS = 0.156</strong>
+          <span class="bss-note">Joint intercept drift: −0.445</span>
+        </div>
+        <div class="bss-card bss-card--warn">
+          <span class="meta-text">MIMIC-CXR-JPG External Stress Test</span>
+          <strong class="bss-value">BSS &lt; 0</strong>
+          <span class="bss-note">3,403 images · 289 patients · Residual shift persists</span>
+        </div>
+      </div>
+    </div>
+
+    <details class="data-table-details">
+      <summary>View exact aggregate data table (source: Zenodo 10.5281/zenodo.24997420)</summary>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Model &amp; Cohort</th>
+              <th scope="col">Method</th>
+              <th scope="col">Brier Score</th>
+              <th scope="col">95% CI / Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>DenseNet-121 · BRAX T3</td>
+              <td>Raw Weighted BCE</td>
+              <td class="mono">0.1079</td>
+              <td>Baseline weighted loss</td>
+            </tr>
+            <tr>
+              <td>DenseNet-121 · BRAX T3</td>
+              <td>Temperature Scaling</td>
+              <td class="mono">0.1067</td>
+              <td>Δ = −0.0011 (uncorrected intercept)</td>
+            </tr>
+            <tr>
+              <td>DenseNet-121 · BRAX T3</td>
+              <td>Analytic Offset (z − ln w)</td>
+              <td class="mono">0.0284</td>
+              <td>Δ = −0.0795, 95% CI [−0.0893, −0.0697] (−73.7%)</td>
+            </tr>
+            <tr>
+              <td>ResNet-50 · BRAX T3</td>
+              <td>Raw Weighted BCE</td>
+              <td class="mono">0.1227</td>
+              <td>Baseline weighted loss</td>
+            </tr>
+            <tr>
+              <td>ResNet-50 · BRAX T3</td>
+              <td>Analytic Offset (z − ln w)</td>
+              <td class="mono">0.0291</td>
+              <td>Δ = −0.0936, 95% CI [−0.1022, −0.0844] (−76.3%)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+)}
+
+{projectSlug === 'multimodal-interaction-learning' && (
+  <section class="evidence-explorer surface-card" aria-labelledby="mm-explorer-heading" data-evidence-root>
+    <div class="explorer-head">
+      <div>
+        <p class="eyebrow">Interactive Benchmark Summary · Zenodo v1.0.0</p>
+        <h2 id="mm-explorer-heading" class="explorer-title">
+          20-Seed Confirmatory Benchmark (AIA-13)
+        </h2>
+      </div>
+      <div class="explorer-tabs" role="tablist" aria-label="Multimodal benchmark deployment settings">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          class="tab-btn is-active"
+          data-mm-tab="setting-a"
+        >
+          Setting A · Target Retraining
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="tab-btn"
+          data-mm-tab="setting-b"
+        >
+          Setting B · Frozen Mask-Gated
+        </button>
+      </div>
+    </div>
+
+    <div class="explorer-panel" data-mm-panel="setting-a">
+      <p class="explorer-desc">
+        Seeds <code>1301–1320</code> (<code>df = 19</code>, 48 configurations per seed). Under target
+        retraining, Source Re-Masking lowers mean regret by <code>98.03%</code> vs. Population Energy Transfer.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Selection Policy</th>
+              <th scope="col">Mean Regret (Lower is better)</th>
+              <th scope="col">Exact Selection Accuracy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Source Re-Masking</strong></td>
+              <td class="mono">0.001361</td>
+              <td class="mono">87.40%</td>
+            </tr>
+            <tr>
+              <td>Target Validation (N = 1000)</td>
+              <td class="mono">0.011579</td>
+              <td class="mono">67.81%</td>
+            </tr>
+            <tr>
+              <td>Always Additive</td>
+              <td class="mono">0.015098</td>
+              <td class="mono">64.17%</td>
+            </tr>
+            <tr>
+              <td>Population Energy Transfer</td>
+              <td class="mono">0.069146</td>
+              <td class="mono">18.75%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="explorer-panel" data-mm-panel="setting-b" hidden>
+      <p class="explorer-desc">
+        Preserved mixed finding under the frozen-bank oracle (models fit on clean source data
+        without target retraining): neither policy dominates both metrics.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Selection Policy</th>
+              <th scope="col">Mean Regret (Lower is better)</th>
+              <th scope="col">Exact Selection Accuracy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Naive Reference</strong></td>
+              <td class="mono">0.153483</td>
+              <td class="mono">54.06%</td>
+            </tr>
+            <tr>
+              <td><strong>Source Re-Masking</strong></td>
+              <td class="mono">0.182038</td>
+              <td class="mono">55.94%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .evidence-explorer {
+    margin: var(--space-5) 0;
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .explorer-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .explorer-title {
+    font-size: var(--text-research);
+    margin: 0;
+  }
+
+  .explorer-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  :global(html.no-js) .explorer-tabs {
+    display: none;
+  }
+
+  :global(html.no-js) .explorer-panel[hidden] {
+    display: block;
+  }
+
+  .tab-btn {
+    min-height: 40px;
+    padding: 0.375rem 0.875rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-control);
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+  }
+
+  .tab-btn:hover {
+    background-color: var(--surface-muted);
+  }
+
+  .tab-btn.is-active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .explorer-desc {
+    font-size: var(--text-nav);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-3);
+  }
+
+  .chart-frame {
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-3);
+    overflow-x: auto;
+  }
+
+  .evidence-svg {
+    display: block;
+    width: 100%;
+    min-width: 560px;
+    height: auto;
+  }
+
+  .axis-line {
+    stroke: var(--border-control);
+    stroke-width: 1.25;
+  }
+
+  .grid-line {
+    stroke: var(--border);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+  }
+
+  .axis-tick,
+  .legend-text {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--text-secondary);
+  }
+
+  .axis-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--text-secondary);
+  }
+
+  .group-label {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--text-primary);
+  }
+
+  .bar-val {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    fill: var(--text-primary);
+  }
+
+  .bar-val--accent {
+    fill: var(--accent);
+  }
+
+  .bss-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  @media (max-width: 720px) {
+    .bss-summary-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .bss-card {
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .bss-card--warn {
+    border-color: var(--accent-warm);
+  }
+
+  .bss-value {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--text-primary);
+  }
+
+  .bss-note {
+    font-size: var(--text-meta);
+    color: var(--text-secondary);
+  }
+
+  .data-table-details summary {
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    color: var(--accent);
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+  }
+
+  .data-table-details[open] summary {
+    margin-bottom: var(--space-3);
+  }
+</style>
+
+<script>
+  function bindTabs(tabSelector: string, panelAttr: string, tabAttr: string) {
+    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>(tabSelector));
+    if (tabs.length === 0) return;
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute(tabAttr);
+        const root = tab.closest('[data-evidence-root]');
+        if (!root || !target) return;
+
+        root.querySelectorAll<HTMLButtonElement>(tabSelector).forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+
+        root.querySelectorAll<HTMLElement>(`[${panelAttr}]`).forEach((panel) => {
+          panel.hidden = panel.getAttribute(panelAttr) !== target;
+        });
+      });
+    });
+  }
+
+  bindTabs('[data-brax-tab]', 'data-brax-panel', 'data-brax-tab');
+  bindTabs('[data-mm-tab]', 'data-mm-panel', 'data-mm-tab');
+</script>

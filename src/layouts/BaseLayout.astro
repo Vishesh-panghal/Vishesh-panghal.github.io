@@ -1,0 +1,107 @@
+---
+import '@fontsource/source-serif-4/latin-400.css';
+import '@fontsource/source-serif-4/latin-600.css';
+import '@fontsource/source-serif-4/latin-400-italic.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import SearchDialog from '../components/SearchDialog.astro';
+import { PROFILE } from '../data/profile';
+import { withBase } from '../utils/url';
+
+interface Props {
+  title: string;
+  description: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description, ogType = 'website', jsonLd } = Astro.props;
+
+const fullTitle = title === PROFILE.name ? `${PROFILE.name} — ${PROFILE.tagline}` : `${title} · ${PROFILE.name}`;
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: PROFILE.name,
+  jobTitle: `${PROFILE.position}, ${PROFILE.department}`,
+  affiliation: {
+    '@type': 'CollegeOrUniversity',
+    name: PROFILE.institution,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Jaipur',
+      addressCountry: 'IN',
+    },
+  },
+  alumniOf: PROFILE.education.map((edu) => ({
+    '@type': 'CollegeOrUniversity',
+    name: edu.institution,
+  })),
+  knowsAbout: PROFILE.researchInterests,
+  sameAs: [
+    PROFILE.academicLinks.orcid,
+    PROFILE.academicLinks.githubProfile,
+    PROFILE.academicLinks.googleScholar,
+    PROFILE.academicLinks.linkedin,
+  ].filter(Boolean),
+};
+---
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={PROFILE.name} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="en_IN" />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+
+    <!-- Prevent theme flash while respecting system preference without JS -->
+    <script is:inline>
+      (() => {
+        document.documentElement.classList.remove('no-js');
+        try {
+          const saved = localStorage.getItem('vp-theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch {
+          // Ignore storage errors
+        }
+      })();
+    </script>
+
+    <!-- Verified Person Schema -->
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <Header />
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <SearchDialog />
+  </body>
+</html>

@@ -1,0 +1,183 @@
+---
+import { getCollection } from 'astro:content';
+import DoiLink from '../../components/DoiLink.astro';
+import Icon from '../../components/Icon.astro';
+import { PROFILE } from '../../data/profile';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../utils/url';
+
+const softwareProjects = (await getCollection('research')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<BaseLayout
+  title="Open Science"
+  description="Open-science practices, DOI-archived research software, reproducibility manifests, and clinical data governance by Vishesh Panghal."
+>
+  <section class="section">
+    <div class="container">
+      <header class="page-header article-measure">
+        <p class="eyebrow">Reproducibility &amp; Transparency</p>
+        <h1>Open Science</h1>
+        <p class="lead">
+          Research software releases, synthetic benchmarks, verification scripts, and data
+          governance practices designed for independent inspection without exposing restricted
+          clinical records.
+        </p>
+      </header>
+
+      <div class="principles-grid">
+        <div class="surface-card principle-card">
+          <div class="principle-icon">
+            <Icon name="shield-check" size={20} />
+          </div>
+          <h2>Governed Data Separation</h2>
+          <p>
+            Clinical imaging workflows exclude patient-level records, medical images, and trained
+            checkpoints from public archives. Access to underlying cohorts remains governed by
+            institutional Data Use Agreements.
+          </p>
+        </div>
+
+        <div class="surface-card principle-card">
+          <div class="principle-icon">
+            <Icon name="layers" size={20} />
+          </div>
+          <h2>Preserved Negative Results</h2>
+          <p>
+            Public synthetic benchmarks preserve both favorable and negative empirical findings,
+            explicitly documenting boundary conditions, failure regimes, and framework limitations.
+          </p>
+        </div>
+
+        <div class="surface-card principle-card">
+          <div class="principle-icon">
+            <Icon name="file-text" size={20} />
+          </div>
+          <h2>Persistent Versioning</h2>
+          <p>
+            Public software bundles are archived with versioned Zenodo DOIs, pinned dependencies,
+            automated tests, and SHA-256 integrity manifests linked to ORCID.
+          </p>
+        </div>
+      </div>
+
+      <section class="archive-section" aria-labelledby="archive-table-heading">
+        <h2 id="archive-table-heading">Public Software Archives</h2>
+        <div class="table-wrap" role="region" aria-label="Public software archives" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Software Release</th>
+                <th scope="col">Area</th>
+                <th scope="col">Version &amp; Date</th>
+                <th scope="col">License</th>
+                <th scope="col">Persistent DOI</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                softwareProjects.map((proj) => (
+                  <tr>
+                    <td>
+                      <a href={withBase(`/research/${proj.id}/`)} class="table-title">
+                        {proj.data.shortTitle ?? proj.data.title}
+                      </a>
+                    </td>
+                    <td>{proj.data.area}</td>
+                    <td class="mono">
+                      {proj.data.version ?? '—'} · {proj.data.released}
+                    </td>
+                    <td>{proj.data.license ?? 'See archive'}</td>
+                    <td>
+                      <DoiLink href={proj.data.links.doi} />
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="orcid-note surface-muted-card article-measure" aria-labelledby="orcid-heading">
+        <h2 id="orcid-heading">ORCID Integration</h2>
+        <p>
+          All verified public works are anchored to{' '}
+          <a href={PROFILE.academicLinks.orcid} target="_blank" rel="noopener noreferrer">
+            ORCID {PROFILE.academicLinks.orcidId}
+          </a>
+          . Static site builds remain strictly independent of live external APIs; any future
+          metadata synchronization will validate snapshots offline before publishing.
+        </p>
+      </section>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-header {
+    margin-bottom: var(--space-6);
+  }
+
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  @media (max-width: 900px) {
+    .principles-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .principle-card {
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .principle-icon {
+    color: var(--accent);
+    margin-bottom: var(--space-1);
+  }
+
+  .principle-card h2 {
+    font-size: var(--text-research);
+    margin: 0;
+  }
+
+  .principle-card p {
+    font-size: var(--text-nav);
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .archive-section {
+    margin-bottom: var(--space-6);
+  }
+
+  .archive-section h2 {
+    margin-bottom: var(--space-3);
+  }
+
+  .table-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+
+  .orcid-note h2 {
+    font-size: var(--text-research);
+    margin-bottom: var(--space-2);
+  }
+
+  .orcid-note p {
+    margin: 0;
+    font-size: var(--text-nav);
+    color: var(--text-secondary);
+  }
+</style>

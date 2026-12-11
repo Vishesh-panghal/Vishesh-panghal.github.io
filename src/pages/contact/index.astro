@@ -1,0 +1,201 @@
+---
+import Icon from '../../components/Icon.astro';
+import { PROFILE } from '../../data/profile';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Affiliation & Contact"
+  description={`Institutional affiliation and verified public academic records for ${PROFILE.name}, ${PROFILE.position} at ${PROFILE.institution}.`}
+>
+  <section class="section">
+    <div class="container">
+      <header class="page-header article-measure">
+        <p class="eyebrow">Institutional Affiliation</p>
+        <h1>Affiliation &amp; Collaboration</h1>
+        <p class="lead">
+          Verified institutional affiliation and public scholarly identifiers for academic
+          correspondence and research collaboration inquiries.
+        </p>
+      </header>
+
+      <div class="grid-2 contact-grid">
+        <div class="surface-card contact-card">
+          <h2>Academic Appointment</h2>
+          <dl class="contact-list">
+            <div>
+              <dt>Researcher</dt>
+              <dd>{PROFILE.name}</dd>
+            </div>
+            <div>
+              <dt>Position</dt>
+              <dd>{PROFILE.position}</dd>
+            </div>
+            <div>
+              <dt>Department</dt>
+              <dd>{PROFILE.department}</dd>
+            </div>
+            <div>
+              <dt>Institution</dt>
+              <dd>{PROFILE.institution}</dd>
+            </div>
+            <div>
+              <dt>Location</dt>
+              <dd>{PROFILE.location}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="surface-card contact-card">
+          <h2>Verified Public Profiles &amp; Contact</h2>
+          <p class="contact-note">
+            Public academic identifiers and correspondence email confirmed across published Zenodo
+            software archives. A reviewed public CV PDF will be linked once hosted.
+          </p>
+          <ul class="verified-list">
+            {PROFILE.academicLinks.email && (
+              <li>
+                <a href={`mailto:${PROFILE.academicLinks.email}`} class="verified-link">
+                  <span>Email · {PROFILE.academicLinks.email}</span>
+                </a>
+              </li>
+            )}
+            <li>
+              <a
+                href={PROFILE.academicLinks.orcid}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="verified-link"
+              >
+                <span>ORCID · {PROFILE.academicLinks.orcidId}</span>
+                <Icon name="external-link" size={14} />
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
+            {PROFILE.academicLinks.googleScholar && (
+              <li>
+                <a
+                  href={PROFILE.academicLinks.googleScholar}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="verified-link"
+                >
+                  <span>Google Scholar</span>
+                  <Icon name="external-link" size={14} />
+                  <span class="sr-only">(opens in a new tab)</span>
+                </a>
+              </li>
+            )}
+            {PROFILE.academicLinks.githubProfile && (
+              <li>
+                <a
+                  href={PROFILE.academicLinks.githubProfile}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="verified-link"
+                >
+                  <span>GitHub (@Vishesh-panghal)</span>
+                  <Icon name="external-link" size={14} />
+                  <span class="sr-only">(opens in a new tab)</span>
+                </a>
+              </li>
+            )}
+            {PROFILE.academicLinks.linkedin && (
+              <li>
+                <a
+                  href={PROFILE.academicLinks.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="verified-link"
+                >
+                  <span>LinkedIn</span>
+                  <Icon name="external-link" size={14} />
+                  <span class="sr-only">(opens in a new tab)</span>
+                </a>
+              </li>
+            )}
+            <li>
+              <a
+                href={PROFILE.academicLinks.zenodoSearch}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="verified-link"
+              >
+                <span>Zenodo Archived Releases</span>
+                <Icon name="external-link" size={14} />
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-header {
+    margin-bottom: var(--space-6);
+  }
+
+  .contact-card {
+    padding: var(--space-5);
+  }
+
+  .contact-card h2 {
+    font-size: var(--text-research);
+    margin-bottom: var(--space-3);
+  }
+
+  .contact-list {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .contact-list > div {
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .contact-list > div:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  dt {
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    color: var(--text-secondary);
+  }
+
+  dd {
+    margin: 0.125rem 0 0;
+    font-size: var(--text-ui);
+  }
+
+  .contact-note {
+    font-size: var(--text-nav);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-4);
+  }
+
+  .verified-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .verified-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 44px;
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+  }
+</style>

@@ -1,0 +1,421 @@
+---
+import { PROFILE } from '../data/profile';
+
+interface DirectionDetail {
+  id: string;
+  name: string;
+  description: string;
+  relation: string;
+}
+
+const directions: DirectionDetail[] = [
+  {
+    id: 'healthcare-ai',
+    name: 'Healthcare AI',
+    description:
+      'Probability calibration, clinical decision-curve utility, and cohort generalization under strict data governance.',
+    relation: 'Requires calibrated uncertainty and institutional shift awareness',
+  },
+  {
+    id: 'computer-vision',
+    name: 'Computer Vision',
+    description:
+      'Robust visual representation and evaluation pipelines for medical imaging and structured visual tasks.',
+    relation: 'Supplies visual backbones tested under cohort and label shift',
+  },
+  {
+    id: 'multimodal-learning',
+    name: 'Multimodal Learning',
+    description:
+      'Theoretical and empirical understanding of cross-modal interaction learning when input channels are missing.',
+    relation: 'Examines interaction learnability when modalities drop out',
+  },
+  {
+    id: 'edge-ai',
+    name: 'Edge AI',
+    description:
+      'Compute-aware architectural choices and dependable inference under resource-constrained deployment environments.',
+    relation: 'Enforces compute, latency, and bandwidth constraints',
+  },
+  {
+    id: 'reliable-ml',
+    name: 'Reliable Machine Learning',
+    description:
+      'Uncertainty quantification, distribution-shift monitoring, and reproducible verification across random seeds.',
+    relation: 'Anchors calibration, verification, and failure-mode auditing',
+  },
+];
+
+// Preserve ordering alignment with PROFILE.researchInterests
+const orderedDirections = PROFILE.researchInterests.map(
+  (label) => directions.find((d) => d.name === label) ?? directions[0]
+);
+---
+
+<div class="directions-layout" data-directions-root>
+  <!-- Lightweight SVG Research Relationship Diagram -->
+  <figure class="directions-diagram-card surface-card" aria-labelledby="directions-diagram-caption">
+    <div class="diagram-wrap">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 760 440"
+        role="img"
+        aria-labelledby="dir-svg-title dir-svg-desc"
+        class="directions-svg"
+      >
+        <title id="dir-svg-title">Research directions relationship diagram</title>
+        <desc id="dir-svg-desc">
+          Conceptual hub-and-spoke diagram centered on the question: How can intelligent systems
+          remain dependable? Five connected research areas surround the central question: Healthcare
+          AI, Computer Vision, Multimodal Learning, Edge AI, and Reliable Machine Learning.
+        </desc>
+
+        <defs>
+          <marker
+            id="dir-arrow"
+            viewBox="0 0 10 10"
+            refX="8.5"
+            refY="5"
+            markerWidth="6.5"
+            markerHeight="6.5"
+            orient="auto-start-reverse"
+          >
+            <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--accent)" />
+          </marker>
+        </defs>
+
+        <!-- Subtle peer relationship links between complementary domains -->
+        <line x1="224" y1="56" x2="268" y2="56" class="dir-peer-edge" />
+        <line x1="492" y1="56" x2="536" y2="56" class="dir-peer-edge" />
+        <line x1="330" y1="380" x2="430" y2="380" class="dir-peer-edge" />
+
+        <!-- Primary connectors from 5 domains into Central Question Hub (x=240..520, y=166..270) -->
+        <!-- 01 Healthcare AI (top-left: bottom center 122, 88) -> elbow into hub left (240, 200) -->
+        <path
+          d="M 122 88 L 122 200 L 236 200"
+          fill="none"
+          class="dir-edge"
+          data-dir-edge="healthcare-ai"
+          marker-end="url(#dir-arrow)"
+        />
+        <!-- 05 Reliable Machine Learning (top-center: bottom center 380, 88) -> hub top (380, 162) -->
+        <path
+          d="M 380 88 L 380 162"
+          fill="none"
+          class="dir-edge"
+          data-dir-edge="reliable-ml"
+          marker-end="url(#dir-arrow)"
+        />
+        <!-- 02 Computer Vision (top-right: bottom center 638, 88) -> elbow into hub right (524, 200) -->
+        <path
+          d="M 638 88 L 638 200 L 524 200"
+          fill="none"
+          class="dir-edge"
+          data-dir-edge="computer-vision"
+          marker-end="url(#dir-arrow)"
+        />
+        <!-- 03 Multimodal Learning (bottom-left: top center 220, 348) -> elbow into hub bottom-left (310, 274) -->
+        <path
+          d="M 220 348 L 220 308 L 310 308 L 310 274"
+          fill="none"
+          class="dir-edge"
+          data-dir-edge="multimodal-learning"
+          marker-end="url(#dir-arrow)"
+        />
+        <!-- 04 Edge AI (bottom-right: top center 540, 348) -> elbow into hub bottom-right (450, 274) -->
+        <path
+          d="M 540 348 L 540 308 L 450 308 L 450 274"
+          fill="none"
+          class="dir-edge"
+          data-dir-edge="edge-ai"
+          marker-end="url(#dir-arrow)"
+        />
+
+        <!-- Central Question Hub -->
+        <g transform="translate(240, 166)">
+          <rect width="280" height="104" rx="8" class="dir-hub" />
+          <text x="140" y="30" text-anchor="middle" class="dir-hub-kicker">CENTRAL QUESTION</text>
+          <text x="140" y="58" text-anchor="middle" class="dir-hub-title">
+            “How can intelligent systems
+          </text>
+          <text x="140" y="80" text-anchor="middle" class="dir-hub-title">remain dependable?”</text>
+        </g>
+
+        <!-- Top Row: 3 Nodes -->
+        <g transform="translate(20, 24)" data-dir-node="healthcare-ai" class="dir-node-group">
+          <rect width="204" height="64" rx="6" class="dir-node" />
+          <text x="102" y="26" text-anchor="middle" class="dir-kicker">01 · CLINICAL</text>
+          <text x="102" y="46" text-anchor="middle" class="dir-title">Healthcare AI</text>
+        </g>
+
+        <g transform="translate(268, 24)" data-dir-node="reliable-ml" class="dir-node-group">
+          <rect width="224" height="64" rx="6" class="dir-node dir-node--anchor" />
+          <text x="112" y="26" text-anchor="middle" class="dir-kicker">05 · FOUNDATION</text>
+          <text x="112" y="46" text-anchor="middle" class="dir-title">Reliable ML</text>
+        </g>
+
+        <g transform="translate(536, 24)" data-dir-node="computer-vision" class="dir-node-group">
+          <rect width="204" height="64" rx="6" class="dir-node" />
+          <text x="102" y="26" text-anchor="middle" class="dir-kicker">02 · PERCEPTION</text>
+          <text x="102" y="46" text-anchor="middle" class="dir-title">Computer Vision</text>
+        </g>
+
+        <!-- Bottom Row: 2 Symmetric Nodes -->
+        <g transform="translate(110, 348)" data-dir-node="multimodal-learning" class="dir-node-group">
+          <rect width="220" height="64" rx="6" class="dir-node" />
+          <text x="110" y="26" text-anchor="middle" class="dir-kicker">03 · INTERACTION</text>
+          <text x="110" y="46" text-anchor="middle" class="dir-title">Multimodal Learning</text>
+        </g>
+
+        <g transform="translate(430, 348)" data-dir-node="edge-ai" class="dir-node-group">
+          <rect width="220" height="64" rx="6" class="dir-node" />
+          <text x="110" y="26" text-anchor="middle" class="dir-kicker">04 · DEPLOYMENT</text>
+          <text x="110" y="46" text-anchor="middle" class="dir-title">Edge AI</text>
+        </g>
+      </svg>
+    </div>
+
+    <figcaption id="directions-diagram-caption" class="diagram-caption">
+      <strong>Conceptual research map:</strong> Five interconnected themes organized around the
+      central question of dependability under shift, missingness, and compute constraints.
+    </figcaption>
+  </figure>
+
+  <!-- Balanced 5-Row Editorial Index -->
+  <ol class="directions-index" aria-label="Research directions index">
+    {
+      orderedDirections.map((item, idx) => (
+        <li class="direction-row" data-dir-item={item.id}>
+          <button
+            type="button"
+            class="direction-btn"
+            data-dir-select={item.id}
+            aria-pressed="false"
+          >
+            <div class="dir-row-head">
+              <span class="meta-text dir-num">{String(idx + 1).padStart(2, '0')}</span>
+              <h3 class="direction-title">{item.name}</h3>
+            </div>
+            <p class="direction-desc">{item.description}</p>
+            <span class="meta-text dir-relation">{item.relation}</span>
+          </button>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  .directions-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  @media (max-width: 1024px) {
+    .directions-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+  }
+
+  .directions-diagram-card {
+    margin: 0;
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .diagram-wrap {
+    overflow-x: auto;
+  }
+
+  .directions-svg {
+    display: block;
+    width: 100%;
+    min-width: 520px;
+    height: auto;
+  }
+
+  .dir-hub {
+    fill: var(--surface-muted);
+    stroke: var(--accent);
+    stroke-width: 1.75;
+  }
+
+  .dir-hub-kicker {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    fill: var(--accent-warm);
+    letter-spacing: 0.08em;
+  }
+
+  .dir-hub-title {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    fill: var(--text-primary);
+  }
+
+  .dir-node {
+    fill: var(--background);
+    stroke: var(--border-control);
+    stroke-width: 1.25;
+    transition: stroke var(--transition), fill var(--transition);
+  }
+
+  .dir-node--anchor {
+    stroke: var(--accent);
+  }
+
+  .dir-kicker {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    fill: var(--text-secondary);
+    letter-spacing: 0.06em;
+  }
+
+  .dir-title {
+    font-family: var(--font-display);
+    font-size: 14.5px;
+    font-weight: 600;
+    fill: var(--text-primary);
+  }
+
+  .dir-edge {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    transition: stroke var(--transition), stroke-width var(--transition);
+  }
+
+  .dir-peer-edge {
+    stroke: var(--border-control);
+    stroke-width: 1.1;
+    stroke-dasharray: 4 4;
+  }
+
+  :global([data-dir-node].is-active) .dir-node {
+    stroke: var(--accent-warm);
+    stroke-width: 2;
+    fill: var(--surface-muted);
+  }
+
+  :global([data-dir-edge].is-active) {
+    stroke: var(--accent-warm);
+    stroke-width: 2.25;
+  }
+
+  .diagram-caption {
+    font-size: var(--text-nav);
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* Balanced 5-row editorial list */
+  .directions-index {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .direction-row {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .direction-btn {
+    width: 100%;
+    padding: var(--space-3) var(--space-2);
+    border: none;
+    background: transparent;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+    border-left: 3px solid transparent;
+    transition: background-color var(--transition), border-color var(--transition);
+  }
+
+  .direction-btn:hover {
+    background-color: var(--surface);
+  }
+
+  .direction-row.is-active .direction-btn {
+    background-color: var(--surface);
+    border-left-color: var(--accent-warm);
+  }
+
+  .dir-row-head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  .dir-num {
+    color: var(--accent-warm);
+    flex-shrink: 0;
+  }
+
+  .direction-title {
+    font-size: 1.1875rem;
+    margin: 0;
+  }
+
+  .direction-desc {
+    font-size: var(--text-nav);
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  .dir-relation {
+    color: var(--accent);
+  }
+</style>
+
+<script>
+  const dirButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-dir-select]'));
+  const dirRows = Array.from(document.querySelectorAll<HTMLElement>('[data-dir-item]'));
+  const dirNodes = Array.from(document.querySelectorAll<SVGGElement>('[data-dir-node]'));
+  const dirEdges = Array.from(document.querySelectorAll<SVGPathElement>('[data-dir-edge]'));
+
+  function toggleDirection(id: string) {
+    const isAlready =
+      document.querySelector<HTMLButtonElement>(`[data-dir-select="${id}"]`)?.getAttribute('aria-pressed') ===
+      'true';
+    const activeId = isAlready ? '' : id;
+
+    dirButtons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-dir-select') === activeId));
+    });
+    dirRows.forEach((row) => {
+      row.classList.toggle('is-active', row.getAttribute('data-dir-item') === activeId);
+    });
+    dirNodes.forEach((node) => {
+      node.classList.toggle('is-active', node.getAttribute('data-dir-node') === activeId);
+    });
+    dirEdges.forEach((edge) => {
+      edge.classList.toggle('is-active', edge.getAttribute('data-dir-edge') === activeId);
+    });
+  }
+
+  dirButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-dir-select');
+      if (id) toggleDirection(id);
+    });
+  });
+
+  dirNodes.forEach((node) => {
+    node.style.cursor = 'pointer';
+    node.addEventListener('click', () => {
+      const id = node.getAttribute('data-dir-node');
+      if (id) toggleDirection(id);
+    });
+  });
+</script>

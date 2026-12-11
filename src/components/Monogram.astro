@@ -1,0 +1,48 @@
+---
+interface Props {
+  size?: number;
+}
+
+const { size = 30 } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 32 32"
+  width={size}
+  height={size}
+  aria-hidden="true"
+  focusable="false"
+  class="vp-monogram"
+>
+  <rect width="32" height="32" rx="6" class="vp-monogram-bg" />
+  <path
+    d="M6.5 9.5L11.25 22.5L16 9.5"
+    fill="none"
+    class="vp-monogram-stroke"
+    stroke-width="2.1"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M18.25 22.5V9.5H22.25C24.5 9.5 25.75 10.75 25.75 12.85C25.75 14.95 24.5 16.2 22.25 16.2H18.25"
+    fill="none"
+    class="vp-monogram-stroke"
+    stroke-width="2.1"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
+
+<style>
+  .vp-monogram {
+    display: block;
+    flex-shrink: 0;
+  }
+  .vp-monogram-bg {
+    fill: var(--accent);
+  }
+  .vp-monogram-stroke {
+    stroke: var(--accent-ink);
+  }
+</style>

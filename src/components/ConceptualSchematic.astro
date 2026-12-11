@@ -1,0 +1,240 @@
+---
+interface Props {
+  projectSlug: string;
+}
+
+const { projectSlug } = Astro.props;
+---
+
+{projectSlug === 'brax-calibration-qa' && (
+  <figure class="schematic-figure" aria-labelledby="brax-schematic-caption">
+    <div class="schematic-svg-wrap">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 880 184"
+        role="img"
+        aria-labelledby="brax-svg-title brax-svg-desc"
+        class="schematic-svg"
+      >
+        <title id="brax-svg-title">BRAX-Calibration-QA conceptual evaluation pipeline</title>
+        <desc id="brax-svg-desc">
+          Conceptual four-stage pipeline: 1. Cohort Access via PhysioNet DUA (BRAX and
+          MIMIC-CXR-JPG); 2. Controlled Factorial Training (DenseNet-121 and ResNet-50 with
+          weighted and unweighted BCE); 3. Post-Hoc Calibration (Analytic Logit, Temperature,
+          Intercept, Platt); 4. Patient-Clustered Quality Assurance (Calibration, Brier Skill,
+          Selective Referral, Decision Curves).
+        </desc>
+        <defs>
+          <marker
+            id="sch-arrow-brax"
+            viewBox="0 0 10 10"
+            refX="8.5"
+            refY="5"
+            markerWidth="7"
+            markerHeight="7"
+            orient="auto"
+          >
+            <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--accent)" />
+          </marker>
+        </defs>
+
+        <line x1="204" y1="92" x2="232" y2="92" class="sch-edge" marker-end="url(#sch-arrow-brax)" />
+        <line x1="420" y1="92" x2="448" y2="92" class="sch-edge" marker-end="url(#sch-arrow-brax)" />
+        <line x1="636" y1="92" x2="664" y2="92" class="sch-edge" marker-end="url(#sch-arrow-brax)" />
+
+        <g transform="translate(16, 26)">
+          <rect width="188" height="132" rx="6" class="sch-box" />
+          <text x="16" y="28" class="sch-kicker">01 · INPUT COHORTS</text>
+          <text x="16" y="54" class="sch-title">Governed Datasets</text>
+          <text x="16" y="80" class="sch-body">BRAX v1.1.0</text>
+          <text x="16" y="98" class="sch-body">MIMIC-CXR-JPG v2.1.0</text>
+          <text x="16" y="116" class="sch-note">(Excluded from release)</text>
+        </g>
+
+        <g transform="translate(236, 26)">
+          <rect width="184" height="132" rx="6" class="sch-box" />
+          <text x="16" y="28" class="sch-kicker">02 · TRAINING</text>
+          <text x="16" y="54" class="sch-title">Factorial Runs</text>
+          <text x="16" y="80" class="sch-body">DenseNet-121 / ResNet-50</text>
+          <text x="16" y="98" class="sch-body">Weighted vs. unweighted</text>
+          <text x="16" y="116" class="sch-body">binary cross-entropy</text>
+        </g>
+
+        <g transform="translate(452, 26)">
+          <rect width="184" height="132" rx="6" class="sch-box sch-box--accent" />
+          <text x="16" y="28" class="sch-kicker">03 · RECALIBRATION</text>
+          <text x="16" y="54" class="sch-title">Post-Hoc Methods</text>
+          <text x="16" y="80" class="sch-body">Analytic logit correction</text>
+          <text x="16" y="98" class="sch-body">Temperature &amp; intercept</text>
+          <text x="16" y="116" class="sch-body">Platt scaling</text>
+        </g>
+
+        <g transform="translate(668, 26)">
+          <rect width="196" height="132" rx="6" class="sch-box" />
+          <text x="16" y="28" class="sch-kicker">04 · QA EVALUATION</text>
+          <text x="16" y="54" class="sch-title">Clustered Inference</text>
+          <text x="16" y="80" class="sch-body">Brier skill &amp; calibration</text>
+          <text x="16" y="98" class="sch-body">Selective prediction</text>
+          <text x="16" y="116" class="sch-body">Decision-curve analysis</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption id="brax-schematic-caption" class="schematic-caption">
+      <strong>Illustrative conceptual schematic:</strong> Structural overview of the
+      <code>BRAX-Calibration-QA</code> v1.0.0 pipeline documented in Zenodo record
+      <code>10.5281/zenodo.24997420</code>. Depicts software architecture only, not empirical findings.
+    </figcaption>
+  </figure>
+)}
+
+{projectSlug === 'multimodal-interaction-learning' && (
+  <figure class="schematic-figure" aria-labelledby="mm-schematic-caption">
+    <div class="schematic-svg-wrap">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 880 184"
+        role="img"
+        aria-labelledby="mm-svg-title mm-svg-desc"
+        class="schematic-svg"
+      >
+        <title id="mm-svg-title">Multimodal interaction learning conceptual framework</title>
+        <desc id="mm-svg-desc">
+          Conceptual four-stage framework: 1. Population Interaction Energy across functional
+          complexity; 2. Modality Erasure and Missingness inducing accessible interaction energy;
+          3. Deficit Decomposition into Representation Deficit and Learning Deficit; 4.
+          Compute-Aware Architecture Selection tested across 3,007 synthetic records and 20 seeds.
+        </desc>
+        <defs>
+          <marker
+            id="sch-arrow-mm"
+            viewBox="0 0 10 10"
+            refX="8.5"
+            refY="5"
+            markerWidth="7"
+            markerHeight="7"
+            orient="auto"
+          >
+            <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--accent)" />
+          </marker>
+        </defs>
+
+        <line x1="204" y1="92" x2="232" y2="92" class="sch-edge" marker-end="url(#sch-arrow-mm)" />
+        <line x1="420" y1="92" x2="448" y2="92" class="sch-edge" marker-end="url(#sch-arrow-mm)" />
+        <line x1="636" y1="92" x2="664" y2="92" class="sch-edge" marker-end="url(#sch-arrow-mm)" />
+
+        <g transform="translate(16, 26)">
+          <rect width="188" height="132" rx="6" class="sch-box" />
+          <text x="16" y="28" class="sch-kicker">01 · POPULATION</text>
+          <text x="16" y="54" class="sch-title">Interaction Energy</text>
+          <text x="16" y="80" class="sch-body">Functional ANOVA</text>
+          <text x="16" y="98" class="sch-body">decomposition across</text>
+          <text x="16" y="116" class="sch-body">complexity regimes</text>
+        </g>
+
+        <g transform="translate(236, 26)">
+          <rect width="184" height="132" rx="6" class="sch-box" />
+          <text x="16" y="28" class="sch-kicker">02 · MISSINGNESS</text>
+          <text x="16" y="54" class="sch-title">Modality Erasure</text>
+          <text x="16" y="80" class="sch-body">Accessible interaction</text>
+          <text x="16" y="98" class="sch-body">energy under absent</text>
+          <text x="16" y="116" class="sch-body">input channels</text>
+        </g>
+
+        <g transform="translate(452, 26)">
+          <rect width="184" height="132" rx="6" class="sch-box sch-box--accent" />
+          <text x="16" y="28" class="sch-kicker">03 · DECOMPOSITION</text>
+          <text x="16" y="54" class="sch-title">Deficit Analysis</text>
+          <text x="16" y="80" class="sch-body">Representation deficit</text>
+          <text x="16" y="98" class="sch-body">+ Learning deficit</text>
+          <text x="16" y="116" class="sch-note">Insufficiency theorem</text>
+        </g>
+
+        <g transform="translate(668, 26)">
+          <rect width="196" height="132" rx="6" class="sch-box" />
+          <text x="16" y="28" class="sch-kicker">04 · BENCHMARK</text>
+          <text x="16" y="54" class="sch-title">Architecture Choice</text>
+          <text x="16" y="80" class="sch-body">3,007 synthetic records</text>
+          <text x="16" y="98" class="sch-body">20 paired random seeds</text>
+          <text x="16" y="116" class="sch-body">SHA-256 verified suite</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption id="mm-schematic-caption" class="schematic-caption">
+      <strong>Illustrative conceptual schematic:</strong> Theoretical and empirical workflow of
+      <code>Multimodal Interaction Learning</code> v1.0.0 documented in Zenodo record
+      <code>10.5281/zenodo.24757410</code>. Conceptual structure only, not plotted data.
+    </figcaption>
+  </figure>
+)}
+
+<style>
+  .schematic-figure {
+    margin: var(--space-5) 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .schematic-svg-wrap {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-3);
+    overflow-x: auto;
+  }
+
+  .schematic-svg {
+    display: block;
+    width: 100%;
+    min-width: 640px;
+    height: auto;
+  }
+
+  .sch-box {
+    fill: var(--surface-muted);
+    stroke: var(--border-control);
+    stroke-width: 1.25;
+  }
+
+  .sch-box--accent {
+    fill: var(--surface);
+    stroke: var(--accent);
+    stroke-width: 1.5;
+  }
+
+  .sch-kicker {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    fill: var(--text-secondary);
+    letter-spacing: 0.06em;
+  }
+
+  .sch-title {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    fill: var(--text-primary);
+  }
+
+  .sch-body {
+    font-family: var(--font-body);
+    font-size: 12px;
+    fill: var(--text-secondary);
+  }
+
+  .sch-note {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--accent-warm);
+  }
+
+  .sch-edge {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+  }
+
+  .schematic-caption {
+    font-size: var(--text-nav);
+    color: var(--text-secondary);
+  }
+</style>

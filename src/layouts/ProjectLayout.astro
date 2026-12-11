@@ -1,0 +1,483 @@
+---
+import type { MarkdownHeading } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import CitationBox from '../components/CitationBox.astro';
+import ConceptualSchematic from '../components/ConceptualSchematic.astro';
+import DoiLink from '../components/DoiLink.astro';
+import Icon from '../components/Icon.astro';
+import ProjectEvidenceExplorer from '../components/ProjectEvidenceExplorer.astro';
+import ProjectFigures from '../components/ProjectFigures.astro';
+import { PROFILE } from '../data/profile';
+import { withBase } from '../utils/url';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  project: CollectionEntry<'research'>;
+  headings?: MarkdownHeading[];
+}
+
+const { project, headings = [] } = Astro.props;
+const { data } = project;
+const tocHeadings = headings.filter((h) => h.depth === 2);
+const wordCount = (project.body ?? '').trim().split(/\s+/).filter(Boolean).length;
+const readingMinutes = Math.max(1, Math.ceil(wordCount / 200));
+
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: data.title,
+  description: data.summary,
+  author: {
+    '@type': 'Person',
+    name: PROFILE.name,
+    sameAs: PROFILE.academicLinks.orcid,
+  },
+  datePublished: data.released,
+  dateModified: data.lastUpdated,
+  ...(data.version ? { version: data.version } : {}),
+  ...(data.languages.length > 0 ? { programmingLanguage: data.languages } : {}),
+  ...(data.links.repository ? { codeRepository: data.links.repository } : {}),
+  identifier: data.links.doi,
+  url: data.links.doi,
+};
+---
+
+<BaseLayout
+  title={data.shortTitle ?? data.title}
+  description={data.summary}
+  ogType="article"
+  jsonLd={softwareSchema}
+>
+  <article class="section">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('/research/')}>Research</a>
+        <span aria-hidden="true">/</span>
+        <span>{data.shortTitle ?? data.title}</span>
+      </nav>
+
+      <header class="project-header article-measure">
+        <div class="header-badges">
+          <span class="status-badge status-badge--software">
+            <Icon name="code" size={14} />
+            <span>{data.statusLabel}</span>
+          </span>
+          <span class="meta-text">{data.area} · ~{readingMinutes} min read</span>
+        </div>
+
+        <h1 class="project-title">{data.title}</h1>
+        <p class="lead">{data.summary}</p>
+      </header>
+
+      <div class="project-grid">
+        <div class="project-main">
+          <ConceptualSchematic projectSlug={project.id} />
+
+          <ProjectEvidenceExplorer projectSlug={project.id} />
+
+          <div class="article-body">
+            <slot />
+          </div>
+
+          <ProjectFigures projectSlug={project.id} />
+
+          {data.bibtex && (
+            <section class="project-cite" aria-labelledby="project-cite-heading">
+              <h2 id="project-cite-heading">Cite This Software Release</h2>
+              <CitationBox
+                citation={`${PROFILE.name} (${data.released.slice(0, 4)}). ${data.title}${data.version ? ` (${data.version})` : ''}. Zenodo. ${data.links.doi}`}
+                bibtex={data.bibtex}
+                heading="Formatted reference"
+              />
+            </section>
+          )}
+        </div>
+
+        <aside class="project-aside" aria-label="Artifact metadata and verified links">
+          {tocHeadings.length > 0 && (
+            <nav class="surface-card aside-card toc-card" aria-label="On this page">
+              <h2 class="aside-heading">On This Page</h2>
+              <ol class="toc-list">
+                {tocHeadings.map((h) => (
+                  <li>
+                    <a href={`#${h.slug}`} class="toc-link" data-toc-link={h.slug}>
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+
+          <div class="surface-card aside-card">
+            <h2 class="aside-heading">Record Metadata</h2>
+            <dl class="meta-list">
+              <div>
+                <dt>Classification</dt>
+                <dd>{data.statusLabel}</dd>
+              </div>
+              <div>
+                <dt>Research Area</dt>
+                <dd>{data.area}</dd>
+              </div>
+              <div>
+                <dt>Released</dt>
+                <dd class="mono">{data.released}</dd>
+              </div>
+              <div>
+                <dt>Last Updated</dt>
+                <dd class="mono">{data.lastUpdated}</dd>
+              </div>
+              {data.version && (
+                <div>
+                  <dt>Version</dt>
+                  <dd class="mono">{data.version}</dd>
+                </div>
+              )}
+              {data.license && (
+                <div>
+                  <dt>License</dt>
+                  <dd>{data.license}</dd>
+                </div>
+              )}
+              {data.languages.length > 0 && (
+                <div>
+                  <dt>Implementation</dt>
+                  <dd class="mono">{data.languages.join(', ')}</dd>
+                </div>
+              )}
+            </dl>
+          </div>
+
+          <div class="surface-card aside-card">
+            <h2 class="aside-heading">Verified Artifacts</h2>
+            <ul class="artifact-links">
+              <li>
+                <DoiLink href={data.links.doi} />
+              </li>
+              {data.links.conceptDoi && (
+                <li>
+                  <DoiLink
+                    href={data.links.conceptDoi}
+                    label={`Concept DOI: ${data.links.conceptDoi.replace('https://doi.org/', '')}`}
+                  />
+                </li>
+              )}
+              {data.links.orcid && (
+                <li>
+                  <a href={data.links.orcid} target="_blank" rel="noopener noreferrer" class="aside-ext">
+                    <span>Author ORCID Record</span>
+                    <Icon name="external-link" size={14} />
+                    <span class="sr-only">(opens in a new tab)</span>
+                  </a>
+                </li>
+              )}
+              {data.links.repository && (
+                <li>
+                  <a
+                    href={data.links.repository}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="aside-ext"
+                  >
+                    <span>Zenodo-linked source repository</span>
+                    <Icon name="external-link" size={14} />
+                    <span class="sr-only">(opens in a new tab)</span>
+                  </a>
+                </li>
+              )}
+              {data.links.releaseTag && (
+                <li>
+                  <a
+                    href={data.links.releaseTag}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="aside-ext"
+                  >
+                    <span>Tagged release ({data.version ?? 'v1.0.0'})</span>
+                    <Icon name="external-link" size={14} />
+                    <span class="sr-only">(opens in a new tab)</span>
+                  </a>
+                </li>
+              )}
+            </ul>
+          </div>
+
+          {data.relatedDatasets.length > 0 && (
+            <div class="surface-muted-card aside-card">
+              <h2 class="aside-heading">Dataset Governance</h2>
+              <ul class="governance-list">
+                {data.relatedDatasets.map((ds) => (
+                  <li>
+                    <strong>{ds.name}</strong>
+                    {ds.doi && <span class="mono ds-doi"> ({ds.doi})</span>}
+                    <p>{ds.accessNote}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </aside>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-4);
+  }
+
+  .breadcrumb a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .project-header {
+    margin-bottom: var(--space-6);
+  }
+
+  .header-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+
+  .project-title {
+    margin-bottom: var(--space-3);
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  @media (max-width: 960px) {
+    .project-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
+    }
+  }
+
+  .project-aside {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    position: sticky;
+    top: var(--space-4);
+  }
+
+  @media (max-width: 960px) {
+    .project-aside {
+      position: static;
+    }
+  }
+
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .toc-link {
+    display: block;
+    padding: 0.3rem 0.5rem;
+    border-left: 2px solid transparent;
+    font-size: var(--text-nav);
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+
+  .toc-link:hover,
+  .toc-link.is-active {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    background-color: var(--surface-muted);
+    text-decoration: none;
+  }
+
+  :global(.code-copy-wrap) {
+    position: relative;
+  }
+
+  :global(.code-copy-btn) {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    min-height: 32px;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-control);
+    background-color: var(--surface);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    cursor: pointer;
+  }
+
+  :global(.code-copy-btn:hover) {
+    background-color: var(--background);
+  }
+
+  .aside-card {
+    padding: var(--space-4);
+  }
+
+  .aside-heading {
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-3);
+  }
+
+  .meta-list {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .meta-list > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .meta-list > div:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  dt {
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    color: var(--text-secondary);
+  }
+
+  dd {
+    margin: 0;
+    font-size: var(--text-nav);
+    color: var(--text-primary);
+  }
+
+  .artifact-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .aside-ext {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 44px;
+    font-size: var(--text-nav);
+  }
+
+  .governance-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    font-size: var(--text-nav);
+  }
+
+  .governance-list p {
+    margin: 0.25rem 0 0;
+    color: var(--text-secondary);
+  }
+
+  .ds-doi {
+    font-size: var(--text-meta);
+    color: var(--text-secondary);
+  }
+
+  .project-cite {
+    margin-top: var(--space-6);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border);
+    max-width: var(--article-width);
+  }
+
+  .project-cite h2 {
+    margin-bottom: var(--space-3);
+  }
+</style>
+
+<script>
+  // Active TOC section highlight on scroll
+  const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+  const headings = tocLinks
+    .map((link) => {
+      const id = link.getAttribute('data-toc-link');
+      return id ? document.getElementById(id) : null;
+    })
+    .filter((el): el is HTMLElement => el !== null);
+
+  if (headings.length > 0 && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            tocLinks.forEach((l) => {
+              l.classList.toggle('is-active', l.getAttribute('data-toc-link') === entry.target.id);
+            });
+          }
+        }
+      },
+      { rootMargin: '-15% 0px -70% 0px' }
+    );
+    headings.forEach((h) => observer.observe(h));
+  }
+
+  // Progressive copy buttons on article code blocks
+  document.querySelectorAll<HTMLPreElement>('.article-body pre').forEach((pre) => {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'code-copy-wrap';
+    pre.parentNode?.insertBefore(wrapper, pre);
+    wrapper.appendChild(pre);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'code-copy-btn';
+    btn.textContent = 'Copy';
+    btn.setAttribute('aria-label', 'Copy code snippet');
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.textContent ?? '');
+        btn.textContent = 'Copied';
+      } catch {
+        btn.textContent = 'Select';
+      }
+      window.setTimeout(() => {
+        btn.textContent = 'Copy';
+      }, 1600);
+    });
+    wrapper.appendChild(btn);
+  });
+</script>

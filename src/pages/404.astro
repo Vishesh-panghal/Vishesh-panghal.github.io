@@ -1,0 +1,38 @@
+---
+import Icon from '../components/Icon.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="The requested page could not be found on Vishesh Panghal's research website."
+>
+  <section class="section">
+    <div class="container">
+      <div class="article-measure">
+        <p class="eyebrow">404</p>
+        <h1>Page not found</h1>
+        <p class="lead">
+          The requested page does not exist or has not been enabled in this public release.
+        </p>
+        <div class="not-found-actions">
+          <a href={withBase('/')} class="btn btn-primary">
+            <span>Return to homepage</span>
+            <Icon name="arrow-right" size={16} />
+          </a>
+          <a href={withBase('/research/')} class="btn btn-secondary">Explore research</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+</style>

@@ -1,0 +1,265 @@
+---
+import { getCollection } from 'astro:content';
+import { PROFILE } from '../data/profile';
+import { withBase } from '../utils/url';
+import Icon from './Icon.astro';
+
+const research = await getCollection('research');
+
+interface SearchItem {
+  title: string;
+  subtitle: string;
+  category: string;
+  href: string;
+  keywords: string;
+}
+
+const searchItems: SearchItem[] = [
+  ...research.map((proj) => ({
+    title: proj.data.shortTitle ?? proj.data.title,
+    subtitle: proj.data.summary,
+    category: `${proj.data.statusLabel} · ${proj.data.area}`,
+    href: withBase(`/research/${proj.id}/`),
+    keywords: `${proj.data.title} ${proj.data.area} ${proj.data.links.doi} ${proj.data.languages.join(' ')}`,
+  })),
+  {
+    title: 'Research Catalogue',
+    subtitle: 'Filterable public research software releases and investigations.',
+    category: 'Page',
+    href: withBase('/research/'),
+    keywords: 'research projects software filter catalogue',
+  },
+  {
+    title: 'Publications & Software',
+    subtitle: 'Distinct listings for peer-reviewed papers, preprints, and Zenodo software DOIs.',
+    category: 'Page',
+    href: withBase('/publications/'),
+    keywords: 'publications citations bibtex papers preprints software doi',
+  },
+  {
+    title: 'Open Science',
+    subtitle: 'Reproducibility manifests, synthetic benchmarks, and PhysioNet data governance.',
+    category: 'Page',
+    href: withBase('/open-science/'),
+    keywords: 'open science reproducibility governance orcid zenodo',
+  },
+  {
+    title: `About ${PROFILE.name}`,
+    subtitle: `${PROFILE.position}, ${PROFILE.department}, ${PROFILE.institution}.`,
+    category: 'Page',
+    href: withBase('/about/'),
+    keywords: 'biography education nit jalandhar iiit kota piet jaipur workflow',
+  },
+  {
+    title: 'Affiliation & Contact',
+    subtitle: 'Verified institutional appointment, email, ORCID, Google Scholar, and GitHub.',
+    category: 'Page',
+    href: withBase('/contact/'),
+    keywords: 'contact email affiliation orcid scholar github',
+  },
+];
+---
+
+<dialog
+  id="quick-search-dialog"
+  class="search-dialog"
+  aria-labelledby="quick-search-title"
+  data-search-items={JSON.stringify(searchItems)}
+>
+  <div class="search-shell">
+    <div class="search-top">
+      <label for="quick-search-input" id="quick-search-title" class="sr-only">
+        Search pages and research projects
+      </label>
+      <input
+        id="quick-search-input"
+        type="search"
+        class="search-input"
+        placeholder="Search research, DOIs, areas, or pages..."
+        autocomplete="off"
+      />
+      <button type="button" class="search-close" data-search-close aria-label="Close search">
+        <Icon name="x" size={18} />
+      </button>
+    </div>
+
+    <ul id="quick-search-results" class="search-results" role="listbox" aria-label="Search results">
+      {
+        searchItems.map((item) => (
+          <li class="search-result-row">
+            <a href={item.href} class="search-result-link" data-search-link>
+              <span class="search-cat">{item.category}</span>
+              <strong class="search-item-title">{item.title}</strong>
+              <span class="search-item-sub">{item.subtitle}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="search-foot">
+      <span class="meta-text">Navigate with ↑↓ · Open with Enter · Close with Esc</span>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .search-dialog {
+    padding: 0;
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-md);
+    background-color: var(--surface);
+    color: var(--text-primary);
+    width: min(640px, calc(100vw - 2rem));
+    max-height: min(560px, 82vh);
+    margin: 10vh auto auto;
+    overflow: hidden;
+  }
+
+  .search-dialog::backdrop {
+    background-color: rgba(21, 29, 27, 0.55);
+  }
+
+  .search-shell {
+    display: flex;
+    flex-direction: column;
+    max-height: inherit;
+  }
+
+  .search-top {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .search-input {
+    flex: 1;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-sm);
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: var(--text-ui);
+  }
+
+  .search-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-sm);
+    background-color: var(--background);
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+
+  .search-results {
+    list-style: none;
+    margin: 0;
+    padding: var(--space-2);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .search-result-row[hidden] {
+    display: none;
+  }
+
+  .search-result-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--text-primary);
+    border: 1px solid transparent;
+  }
+
+  .search-result-link:hover,
+  .search-result-link:focus-visible {
+    background-color: var(--surface-muted);
+    border-color: var(--accent);
+    text-decoration: none;
+  }
+
+  .search-cat {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent-warm);
+  }
+
+  .search-item-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+  }
+
+  .search-item-sub {
+    font-size: var(--text-nav);
+    color: var(--text-secondary);
+  }
+
+  .search-foot {
+    padding: var(--space-2) var(--space-3);
+    border-top: 1px solid var(--border);
+    background-color: var(--surface-muted);
+  }
+</style>
+
+<script>
+  const dialog = document.getElementById('quick-search-dialog') as HTMLDialogElement | null;
+  const input = document.getElementById('quick-search-input') as HTMLInputElement | null;
+  const closeBtn = dialog?.querySelector<HTMLButtonElement>('[data-search-close]');
+  const openers = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-search-open]'));
+
+  if (dialog && input) {
+    const raw = dialog.getAttribute('data-search-items');
+    const items = raw ? (JSON.parse(raw) as Array<{ title: string; subtitle: string; category: string; keywords: string }>) : [];
+    const rows = Array.from(dialog.querySelectorAll<HTMLLIElement>('.search-result-row'));
+
+    const filterRows = () => {
+      const q = input.value.trim().toLowerCase();
+      rows.forEach((row, idx) => {
+        const entry = items[idx];
+        const haystack = `${entry?.title ?? ''} ${entry?.subtitle ?? ''} ${entry?.category ?? ''} ${entry?.keywords ?? ''}`.toLowerCase();
+        row.hidden = q.length > 0 && !haystack.includes(q);
+      });
+    };
+
+    const openSearch = () => {
+      input.value = '';
+      filterRows();
+      dialog.showModal();
+      input.focus();
+    };
+
+    openers.forEach((btn) => btn.addEventListener('click', openSearch));
+    closeBtn?.addEventListener('click', () => dialog.close());
+    input.addEventListener('input', filterRows);
+
+    dialog.addEventListener('click', (ev) => {
+      if (ev.target === dialog) dialog.close();
+    });
+
+    document.addEventListener('keydown', (ev) => {
+      const tag = (ev.target as HTMLElement | null)?.tagName;
+      const inEditable = tag === 'INPUT' || tag === 'TEXTAREA' || (ev.target as HTMLElement | null)?.isContentEditable;
+      if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 'k') {
+        ev.preventDefault();
+        if (dialog.open) dialog.close();
+        else openSearch();
+      } else if (!inEditable && ev.key === '/' && !dialog.open) {
+        ev.preventDefault();
+        openSearch();
+      }
+    });
+  }
+</script>

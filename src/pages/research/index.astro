@@ -1,0 +1,233 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectCard from '../../components/ProjectCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const projects = (await getCollection('research')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const areas = Array.from(new Set(projects.map((p) => p.data.area)));
+---
+
+<BaseLayout
+  title="Research"
+  description="Public research software releases and investigations by Vishesh Panghal across healthcare AI, multimodal learning, and reliable machine learning."
+>
+  <section class="section">
+    <div class="container">
+      <header class="page-header article-measure">
+        <p class="eyebrow">Public Research Catalogue</p>
+        <h1>Research</h1>
+        <p class="lead">
+          Verified public research software releases and methodological artifacts. Ongoing private
+          investigations and unreviewed manuscripts are excluded until cleared for public release.
+        </p>
+      </header>
+
+      <div class="filter-bar" role="region" aria-label="Filter research entries by area">
+        <div class="filter-controls" data-filter-controls>
+          <button
+            type="button"
+            class="filter-btn is-selected"
+            data-filter="all"
+            aria-pressed="true"
+          >
+            All ({projects.length})
+          </button>
+          {
+            areas.map((area) => {
+              const count = projects.filter((p) => p.data.area === area).length;
+              return (
+                <button
+                  type="button"
+                  class="filter-btn"
+                  data-filter={area}
+                  aria-pressed="false"
+                >
+                  {area} ({count})
+                </button>
+              );
+            })
+          }
+        </div>
+        <p class="meta-text filter-status" aria-live="polite" data-filter-status>
+          Showing {projects.length} of {projects.length} public entries
+        </p>
+      </div>
+
+      <div class="grid-2" data-research-grid>
+        {
+          projects.map((project) => (
+            <div class="research-item" data-research-area={project.data.area}>
+              <ProjectCard project={project} />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="classification-heading">
+    <div class="container">
+      <div class="article-measure">
+        <p class="eyebrow">Editorial Taxonomy</p>
+        <h2 id="classification-heading">How entries are classified</h2>
+        <p class="lead">
+          Each public item carries an explicit release classification so visitors can distinguish
+          archived research software from peer-reviewed literature.
+        </p>
+      </div>
+
+      <div class="taxonomy-grid">
+        <div class="surface-card taxonomy-card">
+          <span class="status-badge status-badge--software">Research software released</span>
+          <p>
+            Versioned code, documentation, tests, and synthetic or governed reproducibility
+            workflows archived with a persistent DOI (for example, on Zenodo). Not equivalent to a
+            peer-reviewed journal article.
+          </p>
+        </div>
+        <div class="surface-card taxonomy-card">
+          <span class="status-badge">Published / Preprint</span>
+          <p>
+            Reserved for formally published peer-reviewed articles, conference proceedings, book
+            chapters, or publicly posted preprints once bibliographic metadata is finalized.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-header {
+    margin-bottom: var(--space-5);
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--border);
+  }
+
+  :global(html.no-js) .filter-controls {
+    display: none;
+  }
+
+  .filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .filter-btn {
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-control);
+    background-color: var(--surface);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+  }
+
+  .filter-btn:hover {
+    background-color: var(--surface-muted);
+  }
+
+  .filter-btn.is-selected {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .filter-status {
+    margin: 0;
+  }
+
+  .research-item[hidden] {
+    display: none;
+  }
+
+  .taxonomy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+  }
+
+  @media (max-width: 768px) {
+    .taxonomy-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .taxonomy-card {
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .taxonomy-card p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--text-nav);
+  }
+</style>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-research-area]'));
+  const statusEl = document.querySelector<HTMLElement>('[data-filter-status]');
+
+  function applyFilter(filterValue: string) {
+    let visibleCount = 0;
+    items.forEach((item) => {
+      const area = item.getAttribute('data-research-area') ?? '';
+      const matches = filterValue === 'all' || area === filterValue;
+      item.hidden = !matches;
+      if (matches) visibleCount += 1;
+    });
+
+    buttons.forEach((btn) => {
+      const active = btn.getAttribute('data-filter') === filterValue;
+      btn.classList.toggle('is-selected', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    if (statusEl) {
+      statusEl.textContent = `Showing ${visibleCount} of ${items.length} public entries`;
+    }
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const initialArea = params.get('area');
+  if (initialArea && buttons.some((b) => b.getAttribute('data-filter') === initialArea)) {
+    applyFilter(initialArea);
+  }
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const val = btn.getAttribute('data-filter') ?? 'all';
+      applyFilter(val);
+      const url = new URL(window.location.href);
+      if (val === 'all') {
+        url.searchParams.delete('area');
+      } else {
+        url.searchParams.set('area', val);
+      }
+      window.history.replaceState({}, '', url);
+    });
+  });
+</script>
